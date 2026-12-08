@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>GitHub: La editorial con revisión por pares</title>
+    <meta
+      name="description"
+      content="Presentación en directo y muro de colaboradores para aprender GitHub Projects, pull requests, GitHub Actions, protección de ramas y despliegue continuo."
+    />
+    <meta property="og:title" content="GitHub: La editorial con revisión por pares" />
+    <meta
+      property="og:description"
+      content="Presentación en directo y muro de colaboradores para aprender GitHub Projects, pull requests, GitHub Actions, protección de ramas y despliegue continuo."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Prevent theme flash before stylesheet evaluation -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme =
+            saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="src/styles/main.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Quiet Minimal Top Bar -->
+      <header class="site-header">
+        <div class="header-inner">
+          <a href="#s1" class="brand-link" data-slide-link="0">LectureBase / Github</a>
+
+          <button id="th" class="header-action" type="button" aria-label="Cambiar al tema oscuro">
+            <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span id="thlbl">Oscuro</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Responsive Slide Stage -->
+      <main class="stage-main" id="stage">
+        <!-- Slide 1: Presentación -->
+        <section
+          id="s1"
+          class="slide is-active"
+          data-title="GitHub: La editorial con revisión por pares"
+          data-notes="Sin bromas al inicio. Espera a que haya silencio. Presenta el recorrido de hoy: partiremos del límite que tiene Git al trabajar en equipo y descubriremos progresivamente cómo GitHub lo resuelve con Issues, ramas aisladas, pull requests, integración controlada, automatización segura por diseño y organización con Projects."
+        >
+          <div class="hero-poster">
+            <div class="slide-header">
+              <h1 class="hero-title">Git<span class="accent-dot">Hub</span>.</h1>
+              <p class="lead">
+                Colaborar sin pisarse.<br />
+                Publicar sin depender de la suerte.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="primary-cta" data-slide-link="1">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <span>Presenta: <strong>Diego Barba</strong></span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>Colaboradores: <strong>Tú</strong></span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>URL: <strong>github.com/Univers42/Github</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Problema que presenta Git -->
+        <section
+          id="s2"
+          class="slide"
+          data-title="01 · El problema que presenta Git"
+          data-notes="Primera idea: Git guarda el historial completo en tu propio equipo, pero es distribuido y local por naturaleza. Sin un espacio compartido, si Alicia y David editan la línea 12 a las 3:00 p. m. en sus copias locales, dos cambios simultáneos chocan. Pregunta: ¿cómo acuerdan cuál es el código correcto sin pisarse? Espera 7 segundos completos y escucha una o dos respuestas."
+        >
+          <div class="slide-header">
+            <span class="kicker">01 · El problema que presenta Git</span>
+            <h2 class="slide-title">Git guarda tu historial. ¿Y el de tu <span class="highlight">equipo</span>?</h2>
+          </div>
+
+          <div class="conflict-grid">
+            <article class="conflict-pane">
+              <div class="conflict-card-head">
+                <span class="conflict-author">Alicia</span>
+                <span class="conflict-file">copia-local · 15:00</span>
+              </div>
+              <pre class="conflict-code"><code><span class="code-line-num">12</span><span class="code-line-diff">timeout = 30</span></code></pre>
+            </article>
+
+            <div class="conflict-divider" role="status" aria-label="Conflicto de integración">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+              <span>Conflicto</span>
+            </div>
+
+            <article class="conflict-pane">
+              <div class="conflict-card-head">
+                <span class="conflict-author">David</span>
+                <span class="conflict-file">copia-local · 15:00</span>
+              </div>
+              <pre class="conflict-code"><code><span class="code-line-num">12</span><span class="code-line-diff">timeout = 90</span></code></pre>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 3: Git vs. GitHub -->
+        <section
+          id="s3"
+          class="slide"
+          data-title="02 · Git vs. GitHub"
+          data-notes="Marca la diferencia. Git es el cuaderno de papel en tu mesa: privado, local, permite viajar en el tiempo entre versiones. GitHub es la editorial con revisión por pares: aporta un punto común en la nube, identidad, conversación, permisos y verificación automática antes de publicar. GitHub no es Google Drive."
+        >
+          <div class="slide-header">
+            <span class="kicker">02 · La diferencia</span>
+            <h2 class="slide-title">Git no es GitHub.</h2>
+          </div>
+
+          <div class="compare-grid">
+            <article class="compare-card">
+              <div class="compare-head">
+                <div class="compare-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                    <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+                    <path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" />
+                    <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+                  </svg>
+                </div>
+                <span class="compare-role">Herramienta / Local</span>
+              </div>
+              <h3 class="compare-title">Git</h3>
+              <p class="compare-subtitle">Tu cuaderno de notas privado</p>
+              <ul class="compare-traits">
+                <li>Local</li>
+                <li>Sin conexión</li>
+                <li>Viajar en el tiempo</li>
+              </ul>
+            </article>
+
+            <article class="compare-card is-emphasized">
+              <div class="compare-head">
+                <div class="compare-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="3" x2="21" y1="22" y2="22" />
+                    <line x1="6" x2="6" y1="18" y2="11" />
+                    <line x1="10" x2="10" y1="18" y2="11" />
+                    <line x1="14" x2="14" y1="18" y2="11" />
+                    <line x1="18" x2="18" y1="18" y2="11" />
+                    <polygon points="12 2 20 7 4 7" />
+                  </svg>
+                </div>
+                <span class="compare-role">Plataforma / Compartida</span>
+              </div>
+              <h3 class="compare-title">GitHub</h3>
+              <p class="compare-subtitle">La editorial con revisión por pares</p>
+              <ul class="compare-traits">
+                <li>Remoto</li>
+                <li>Consenso</li>
+                <li>Automatización</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 4: Issues — Concepto -->
+        <section
+          id="s4"
+          class="slide"
+          data-title="03 · Issues: definir el problema"
+          data-notes="Antes de abrir el editor, el equipo acuerda qué problema va a resolver. Un Issue fija qué falta o falla, permite debatir el alcance antes de picar código y asigna un número único (#42) que servirá como hilo conductor hasta producción."
+        >
+          <div class="slide-header">
+            <span class="kicker">03 · Issues</span>
+            <h2 class="slide-title">Primero define el problema.</h2>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="flow-step">
+              <span class="step-index tabular-nums">01</span>
+              <h3 class="step-title">Problema</h3>
+              <p class="step-desc">Qué falta o qué falla</p>
+            </article>
+            <article class="flow-step">
+              <span class="step-index tabular-nums">02</span>
+              <h3 class="step-title">Criterios</h3>
+              <p class="step-desc">Cómo sabremos que está listo</p>
+            </article>
+            <article class="flow-step is-outcome">
+              <span class="step-index tabular-nums">03</span>
+              <h3 class="step-title">Identificador</h3>
+              <p class="step-desc">Un número único (<code class="inline-code">#42</code>) para todo el ciclo</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 5: Issues — Anatomía visual -->
+        <section
+          id="s4b"
+          class="slide"
+          data-title="03 · Ejemplo de Issue (#42)"
+          data-notes="Señala cada parte en pantalla: el número #42 y el estado Abierto arriba; el título breve y los criterios verificables ([ ]) como lista de comprobación; y abajo los metadatos de autoría, etiqueta y responsable. Explica que el identificador #42 conectará directamente con la rama y el pull request."
+        >
+          <div class="slide-header">
+            <span class="kicker">03 · Issues · Ejemplo</span>
+            <h2 class="slide-title">Anatomía de un Issue.</h2>
+          </div>
+
+          <article class="issue-card" aria-label="Ejemplo de Issue en GitHub">
+            <div>
+              <div class="issue-card-head">
+                <span>Issue #42</span>
+                <span class="issue-badge">Abierto</span>
+              </div>
+              <h3 class="issue-title">Añadir perfil al muro de colaboradores</h3>
+            </div>
+
+            <ul class="issue-checklist">
+              <li>[ ] Crear <code class="inline-code">profiles/&lt;usuario&gt;.json</code> válido</li>
+              <li>[ ] Aparece en el muro tras el merge</li>
+            </ul>
+
+            <div class="issue-meta">
+              <span>Autor: @alicia</span>
+              <span>Etiqueta: feature</span>
+              <span>Asignado: @david</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Slide 5: Branches (Crear rama a partir del issue) -->
+        <section
+          id="s5"
+          class="slide"
+          data-title="04 · Ramas: experimentar aislado"
+          data-notes="Con el Issue #42 definido, creamos una rama dedicada directamente desde él (por ejemplo, 42-perfil-d3bvstack) para experimentar sin tocar main. Remarca la regla de oro: main es la estantería pública y nunca experimentamos sobre ella. La rama aísla tus pruebas; si algo sale mal, se descarta sin afectar a nadie."
+        >
+          <div class="slide-header">
+            <span class="kicker">04 · Ramas (Branches)</span>
+            <h2 class="slide-title">Crea una rama desde el Issue.</h2>
+          </div>
+
+          <div class="graph-panel">
+            <svg
+              class="branch-svg"
+              viewBox="0 0 960 320"
+              role="img"
+              aria-label="Desde el commit de main enlazado al Issue #42 nace la rama aislada 42-perfil-d3bvstack, cuyos cambios luego se proponen mediante un Pull Request hacia main"
+            >
+              <!-- Main track (bottom) -->
+              <line x1="36" y1="250" x2="924" y2="250" stroke="var(--ink-muted)" stroke-width="4" />
+
+              <!-- Branch divergence path -->
+              <path
+                d="M250 234L310 128H604"
+                fill="none"
+                stroke="var(--ink)"
+                stroke-width="4.5"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+
+              <!-- Dashed Pull Request proposal path -->
+              <path
+                d="M604 128H706V220"
+                fill="none"
+                stroke="var(--signal)"
+                stroke-width="4"
+                stroke-dasharray="9 7"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+              <polygon points="698,216 714,216 706,229" fill="var(--signal)" />
+
+              <!-- Main commit nodes -->
+              <g stroke="var(--ink)" stroke-width="3" fill="var(--surface)">
+                <rect x="76" y="234" width="32" height="32" />
+                <rect x="224" y="234" width="32" height="32" stroke-width="3.5" />
+              </g>
+              <!-- Target slot on main (future merge via PR) -->
+              <rect
+                x="690"
+                y="234"
+                width="32"
+                height="32"
+                fill="var(--signal-soft)"
+                stroke="var(--signal)"
+                stroke-width="3"
+                stroke-dasharray="6 4"
+              />
+
+              <!-- Feature branch commit nodes -->
+              <g stroke="var(--signal)" stroke-width="3" fill="var(--signal-soft)">
+                <rect x="376" y="112" width="32" height="32" />
+                <rect x="520" y="112" width="32" height="32" />
+              </g>
+
+              <!-- Callout 1: Issue #42 -> divergence commit -->
+              <g>
+                <rect x="36" y="28" width="212" height="74" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" />
+                <path d="M142 102V176H240V222" fill="none" stroke="var(--ink)" stroke-width="2" />
+                <polygon points="234,218 246,218 240,229" fill="var(--ink)" />
+              </g>
+
+              <!-- Branch title tag -->
+              <rect x="306" y="28" width="346" height="44" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="2" />
+
+              <!-- Callout 2: Pull Request -> dashed proposal line -->
+              <g>
+                <rect x="744" y="128" width="204" height="74" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="2" />
+                <line x1="744" y1="165" x2="712" y2="165" stroke="var(--signal)" stroke-width="2" />
+                <rect x="702" y="161" width="8" height="8" fill="var(--signal)" />
+              </g>
+
+              <!-- Typography -->
+              <g font-family="var(--font-mono)" font-weight="700">
+                <text x="52" y="60" fill="var(--signal)" font-size="19">ISSUE #42</text>
+                <text x="52" y="86" fill="var(--ink-muted)" font-size="15">ORIGEN DE LA RAMA</text>
+
+                <text x="322" y="57" fill="var(--ink)" font-size="19">RAMA: 42-PERFIL-D3BVSTACK</text>
+                <text x="376" y="176" fill="var(--ink-muted)" font-size="16">EXPERIMENTOS AISLADOS</text>
+
+                <text x="760" y="160" fill="var(--signal)" font-size="19">PULL REQUEST</text>
+                <text x="760" y="186" fill="var(--ink)" font-size="15">PROPONE MERGE</text>
+
+                <text x="36" y="302" fill="var(--ink-muted)" font-size="20">MAIN · PRODUCCIÓN INTACTA</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Slide 6: Pull Request (Propuesta de solución) -->
+        <section
+          id="s6"
+          class="slide"
+          data-title="05 · Pull Request: propuesta de solución"
+          data-notes="Cuando el experimento funciona en la rama, llega el Pull Request: comparas tu rama contra main, enlazas Closes #42 y abres la revisión por pares. Muestra exactamente qué líneas cambian (el diff), permite comentarios en línea y actualiza la propuesta automáticamente con cada nuevo commit."
+        >
+          <div class="slide-header">
+            <span class="kicker">05 · Pull Request (PR)</span>
+            <h2 class="slide-title">Propón la solución para revisarla.</h2>
+          </div>
+
+          <div class="flow-grid">
+            <article class="flow-step">
+              <span class="step-index tabular-nums">01</span>
+              <h3 class="step-title">Propuesta</h3>
+              <p class="step-desc">Explica qué resuelve y enlaza el Issue <code class="inline-code">Closes #42</code></p>
+            </article>
+            <article class="flow-step">
+              <span class="step-index tabular-nums">02</span>
+              <h3 class="step-title">Diff visible</h3>
+              <p class="step-desc">Muestra línea a línea qué entra y qué sale</p>
+            </article>
+            <article class="flow-step">
+              <span class="step-index tabular-nums">03</span>
+              <h3 class="step-title">Revisión</h3>
+              <p class="step-desc">El equipo comenta, pregunta o sugiere ajustes</p>
+            </article>
+            <article class="flow-step is-outcome">
+              <span class="step-index tabular-nums">04</span>
+              <h3 class="step-title">Iteración</h3>
+              <p class="step-desc">Cada nuevo commit en la rama actualiza el PR</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 7: Integración en producción (Aprobación y merge) -->
+        <section
+          id="s7"
+          class="slide"
+          data-title="06 · Integración en producción"
+          data-notes="Aquí ocurre la entrega real del cambio: solo tras la aprobación del equipo, el cambio pasa de la rama temporal a main. Una persona revisora valida la propuesta, quien mantiene el repositorio ejecuta el merge, el Issue #42 se cierra automáticamente y la rama temporal se limpia sin dejar basura."
+        >
+          <div class="slide-header">
+            <span class="kicker">06 · Integración en producción</span>
+            <h2 class="slide-title">Aprobación y merge a producción.</h2>
+          </div>
+
+          <div class="flow-grid">
+            <article class="flow-step">
+              <span class="step-index tabular-nums">01</span>
+              <h3 class="step-title">Aprobación</h3>
+              <p class="step-desc">Al menos una revisión positiva valida la solución</p>
+            </article>
+            <article class="flow-step">
+              <span class="step-index tabular-nums">02</span>
+              <h3 class="step-title">Merge</h3>
+              <p class="step-desc">Los cambios se integran de forma atómica en <code class="inline-code">main</code></p>
+            </article>
+            <article class="flow-step">
+              <span class="step-index tabular-nums">03</span>
+              <h3 class="step-title">Cierre</h3>
+              <p class="step-desc">El Issue #42 se cierra solo y queda enlazado</p>
+            </article>
+            <article class="flow-step is-outcome">
+              <span class="step-index tabular-nums">04</span>
+              <h3 class="step-title">Producción</h3>
+              <p class="step-desc"><code class="inline-code">main</code> avanza con historial limpio y auditable</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 8: Automatización (Seguro por Diseño) -->
+        <section
+          id="s8"
+          class="slide"
+          data-title="07 · Automatización: seguro por diseño"
+          data-notes="Pregunta al grupo: ¿qué pasa si alguien olvida pedir revisión, hace push directo a main o sube un JSON roto? El repositorio protege main por diseño: bloquea atajos, verifica cada PR y despliega solo lo válido. Primero, un ruleset en main impide saltarse el PR. Segundo, Actions ejecuta verificaciones CI en cada PR. Tercero, tras el merge a main, CD compila y despliega automáticamente."
+        >
+          <div class="slide-header">
+            <span class="kicker">07 · Automatización · Seguro por diseño</span>
+            <h2 class="slide-title">Reglas automáticas, no buena memoria.</h2>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="flow-step">
+              <span class="step-index tabular-nums">01</span>
+              <h3 class="step-title">Main Ruleset</h3>
+              <p class="step-desc">
+                Prohíbe el push directo a <code class="inline-code">main</code> y exige Pull Request más aprobaciones obligatorias.
+              </p>
+              <span class="pillar-tag">Preventivo · Reglas de rama</span>
+            </article>
+
+            <article class="flow-step">
+              <span class="step-index tabular-nums">02</span>
+              <h3 class="step-title">Verificaciones CI</h3>
+              <p class="step-desc">
+                Cada PR dispara <code class="inline-code">validate-profile.yml</code> para comprobar formato y reglas antes del merge.
+              </p>
+              <span class="pillar-tag">Integración continua · En el PR</span>
+            </article>
+
+            <article class="flow-step is-outcome">
+              <span class="step-index tabular-nums">03</span>
+              <h3 class="step-title">Despliegue CD</h3>
+              <p class="step-desc">
+                Cada push o merge a <code class="inline-code">main</code> ejecuta <code class="inline-code">deploy-pages.yml</code> y publica el sitio.
+              </p>
+              <span class="pillar-tag">Entrega continua · En main</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 9: Demostración en directo (Ruleset + CI) -->
+        <section
+          id="s9"
+          class="slide"
+          data-format="demo"
+          data-title="08 · Demostración: Ruleset y CI"
+          data-notes="El instructor maneja el repositorio y el grupo observa en vivo qué ocurre al intentar saltarse el PR y al enviar un JSON inválido. Primera prueba: el push directo a main es rechazado por el ruleset sin alterar main. Segunda prueba: un PR con profiles/<handle>.json mal formado falla Validate profile; al corregirlo pasa el check, se integra y arranca el despliegue en main."
+        >
+          <div class="slide-header">
+            <span class="kicker">08 · Demostración en directo</span>
+            <h2 class="slide-title">El ruleset frena. La CI verifica.</h2>
+          </div>
+
+          <div class="split-grid">
+            <div class="terminal" aria-label="Salida de terminal al intentar push directo a main">
+              <div class="terminal-bar">
+                <span>Main Branch Ruleset</span>
+                <span>Protección activa</span>
+              </div>
+              <pre><code><span class="term-prompt">$</span> git push origin main
+<span class="term-error">! [remote rejected] main -> main
+  (Changes must be made through a pull request)</span>
+<span class="term-comment"># main intacta · ningún despliegue ejecutado</span></code></pre>
+            </div>
+
+            <div class="stack-list">
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">✕</span>
+                <div>
+                  <strong class="row-title">CI falla en el PR</strong>
+                  <span class="row-desc"><code class="inline-code">{"github":"d3bvstack",}</code> bloquea el botón de merge.</span>
+                </div>
+              </article>
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">✓</span>
+                <div>
+                  <strong class="row-title">CI pasa al corregir</strong>
+                  <span class="row-desc"><code class="inline-code">{"github":"d3bvstack"}</code> habilita aprobación y merge.</span>
+                </div>
+              </article>
+              <article class="takeaway-row is-featured">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">→</span>
+                <div>
+                  <strong class="row-title">CD publica desde main</strong>
+                  <span class="row-desc">Tras el merge, Actions reconstruye y despliega la web.</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 10: Despliegue CD en directo — Muro de colaboradores -->
+        <section
+          id="wallslide"
+          class="slide"
+          data-title="09 · Despliegue CD: muro en directo"
+          data-notes="Ahora observamos el resultado tangible del despliegue continuo (CD): en cuanto se integra un PR válido en main, GitHub Actions reúne todos los archivos profiles/*.json, reconstruye la página y la publica en GitHub Pages. Pulsa Actualizar para comprobarlo en directo."
+        >
+          <div class="wall-header">
+            <div class="slide-header">
+              <span class="kicker">09 · Despliegue continuo (CD) en directo</span>
+              <h2 class="slide-title">El muro de colaboradores.</h2>
+            </div>
+
+            <div class="wall-toolbar">
+              <span id="status" class="wall-status tabular-nums">0 colaboradores</span>
+              <button id="refresh" class="refresh-btn" type="button" aria-label="Actualizar muro de colaboradores">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                  <path d="M8 16H3v5" />
+                </svg>
+                <span>Actualizar</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="wall" class="wall-grid" aria-label="Colaboradores en directo"></div>
+        </section>
+
+        <!-- Slide 11: Organización (GitHub Projects) -->
+        <section
+          id="s11"
+          class="slide"
+          data-title="10 · Organización: GitHub Projects"
+          data-notes="Ya dominamos el ciclo de un cambio individual. Cuando hay decenas de Issues y PRs en paralelo, GitHub Projects organiza prioridades y estado sin duplicar trabajo: reúne los elementos existentes, permite verlos como tablero, tabla u hoja de ruta y actualiza su estado automáticamente tras cada merge."
+        >
+          <div class="slide-header">
+            <span class="kicker">10 · Organización · GitHub Projects</span>
+            <h2 class="slide-title">Escala el flujo con GitHub Projects.</h2>
+          </div>
+
+          <div class="flow-grid">
+            <article class="flow-step">
+              <span class="step-index tabular-nums">01</span>
+              <h3 class="step-title">Reúne</h3>
+              <p class="step-desc">Conecta Issues y Pull Requests en una sola vista</p>
+            </article>
+            <article class="flow-step">
+              <span class="step-index tabular-nums">02</span>
+              <h3 class="step-title">Visualiza</h3>
+              <p class="step-desc">Alterna entre tablero, tabla u hoja de ruta</p>
+            </article>
+            <article class="flow-step">
+              <span class="step-index tabular-nums">03</span>
+              <h3 class="step-title">Prioriza</h3>
+              <p class="step-desc">Campos de estado, prioridad y responsable</p>
+            </article>
+            <article class="flow-step is-outcome">
+              <span class="step-index tabular-nums">04</span>
+              <h3 class="step-title">Sincroniza</h3>
+              <p class="step-desc">Al cerrarse un PR, la tarjeta avanza sola a Done</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 12: Resumen de puntos clave -->
+        <section
+          id="s12"
+          class="slide"
+          data-title="11 · Resumen de puntos clave"
+          data-notes="Deja esta diapositiva en pantalla durante las preguntas y respuestas. Repasa el camino completo en orden: define el problema en un Issue, experimenta aislado en una rama, propón la solución en un Pull Request, integra con aprobación en main, blinda el repositorio con rulesets y CI/CD, y coordina al equipo con GitHub Projects."
+        >
+          <div class="slide-header">
+            <span class="kicker">11 · Resumen de puntos clave</span>
+            <h2 class="slide-title">Tu flujo completo en GitHub.</h2>
+          </div>
+
+          <div class="stack-list">
+            <article class="takeaway-row">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">01</span>
+              <div>
+                <strong class="row-title">Define y aísla</strong>
+                <span class="row-desc">Todo cambio nace en un Issue y se prueba en su propia rama sin tocar <code class="inline-code">main</code>.</span>
+              </div>
+            </article>
+
+            <article class="takeaway-row">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">02</span>
+              <div>
+                <strong class="row-title">Propón e integra</strong>
+                <span class="row-desc">El Pull Request abre la revisión por pares; solo tras aprobarse llega mediante merge a producción.</span>
+              </div>
+            </article>
+
+            <article class="takeaway-row">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">03</span>
+              <div>
+                <strong class="row-title">Seguro por diseño</strong>
+                <span class="row-desc">Rulesets, verificaciones CI en el PR y despliegue CD en <code class="inline-code">main</code> automatizan la calidad.</span>
+              </div>
+            </article>
+
+            <article class="takeaway-row">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">04</span>
+              <div>
+                <strong class="row-title">Organiza a escala</strong>
+                <span class="row-desc">GitHub Projects da visibilidad al equipo sobre Issues, prioridades y entregas en curso.</span>
+              </div>
+            </article>
+          </div>
+
+          <p><a href="join/">Solicita una invitación a Univers42</a></p>
+
+          <p class="summary-foot">
+            GITHUB.COM/LECTUREBASE/GITHUB · CON LA COLABORACIÓN DE
+            <strong id="count" class="tabular-nums">0</strong> PERSONAS EN ESTA SALA
+          </p>
+        </section>
+      </main>
+
+      <!-- Speaker Notes Drawer -->
+      <aside id="notes" class="notes-panel" role="region" aria-label="Notas del ponente" aria-hidden="true">
+        <div class="notes-inner">
+          <div class="notes-body">
+            <span class="notes-label">Notas del ponente</span>
+            <p id="notes-text" class="notes-text"></p>
+          </div>
+          <button id="notes-close" class="dock-btn" type="button" aria-label="Cerrar notas del ponente">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Subtle Bottom Presenter Guide Bar -->
+      <footer class="deck-dock">
+        <div class="progress-track" aria-hidden="true">
+          <div id="bar" class="progress-fill"></div>
+        </div>
+
+        <div class="dock-inner">
+          <div class="dock-status">
+            <span id="num" class="slide-counter tabular-nums">1 / 13</span>
+          </div>
+
+          <div class="dock-controls">
+            <button
+              id="notes-toggle"
+              class="dock-btn"
+              type="button"
+              aria-pressed="false"
+              aria-label="Mostrar u ocultar notas del ponente (N)"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M16 3H5v18h14V8Z" />
+                <path d="M15 3v5h4" />
+              </svg>
+              <span class="dock-btn-label">Notas</span>
+            </button>
+
+            <button
+              id="contents-toggle"
+              class="dock-btn"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label="Todas las diapositivas (G)"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <line x1="8" x2="21" y1="6" y2="6" />
+                <line x1="8" x2="21" y1="12" y2="12" />
+                <line x1="8" x2="21" y1="18" y2="18" />
+                <line x1="3" x2="4" y1="6" y2="6" />
+                <line x1="3" x2="4" y1="12" y2="12" />
+                <line x1="3" x2="4" y1="18" y2="18" />
+              </svg>
+              <span class="dock-btn-label">Índice</span>
+            </button>
+
+            <button id="pv" class="dock-btn" type="button" aria-label="Diapositiva anterior">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span class="dock-btn-label">Anterior</span>
+            </button>
+
+            <button id="nx" class="dock-btn dock-btn-primary" type="button" aria-label="Diapositiva siguiente">
+              <span class="dock-btn-label">Siguiente</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Slide Index Modal -->
+    <div id="contents-backdrop" class="contents-backdrop" role="dialog" aria-modal="true" aria-labelledby="contents-title" aria-hidden="true">
+      <div class="contents-dialog">
+        <div class="contents-header">
+          <h2 id="contents-title" class="contents-title">Índice de la presentación</h2>
+          <button id="contents-close" class="dock-btn" type="button" aria-label="Cerrar el índice de la presentación">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <ul id="contents-list" class="contents-list"></ul>
+
+        <div class="contents-footer">
+          <span>← / → Navegar</span>
+          <span>N Notas</span>
+          <span>T Tema</span>
+          <span>F Pantalla completa</span>
+          <span>R Actualizar muro</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILD: scripts/build.mjs replaces the JSON below with profiles/*.json on every deploy. -->
+    <script id="profiles" type="application/json">[]</script>
+    <script type="module" src="src/js/main.js"></script>
+  </body>
+</html>

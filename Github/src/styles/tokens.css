@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Architectural Brutalist Design Tokens
+   --------------------------------------------------------------------------
+   Zero border-radius, crisp 1px structural rules, restrained ink & bone
+   palette, and disciplined single-accent signaling.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces (Raw Bone / Paper) */
+  --bg: #f3f2ee;
+  --surface: #ffffff;
+  --surface-alt: #eae8e1;
+  --surface-inverted: #141413;
+
+  /* Structural Rules & Ink */
+  --ink: #141413;
+  --ink-secondary: #383834;
+  --ink-muted: #6b6a63;
+  --ink-on-inverted: #f3f2ee;
+  --rule: #141413;
+  --rule-subtle: #d4d1c7;
+
+  /* Restrained Focal Accent (Signal Vermilion) */
+  --signal: #c93008;
+  --signal-hover: #a82605;
+  --signal-soft: #fdf1ed;
+  --on-signal: #ffffff;
+
+  /* Sandbox State (Restrained Forest/Moss Ink — high contrast, non-neon) */
+  --sandbox-ink: #176037;
+  --sandbox-bg: #eef7f1;
+  --sandbox-border: #a7d7ba;
+  --on-sandbox: #ffffff;
+
+  /* Terminal Surface */
+  --terminal-bg: #141413;
+  --terminal-bar: #1e1e1c;
+  --terminal-ink: #f3f2ee;
+  --terminal-muted: #9e9d95;
+  --terminal-prompt: #86efac;
+  --terminal-error: #fca5a5;
+
+  /* Native System Typography (Zero external font dependencies) */
+  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Layout Metrics */
+  --header-height: 48px;
+  --dock-height: 44px;
+  --container-max: 1400px;
+  --duration-snap: 120ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (Raw Carbon) */
+  --bg: #10100f;
+  --surface: #181816;
+  --surface-alt: #22221f;
+  --surface-inverted: #eae8e1;
+
+  /* Structural Rules & Ink */
+  --ink: #f0efe9;
+  --ink-secondary: #c9c8c0;
+  --ink-muted: #8c8b82;
+  --ink-on-inverted: #10100f;
+  --rule: #f0efe9;
+  --rule-subtle: #2e2e2a;
+
+  /* Restrained Focal Accent */
+  --signal: #f05a32;
+  --signal-hover: #ff744f;
+  --signal-soft: rgba(240, 90, 50, 0.12);
+  --on-signal: #10100f;
+
+  /* Sandbox State */
+  --sandbox-ink: #6ee7b7;
+  --sandbox-bg: rgba(16, 185, 129, 0.1);
+  --sandbox-border: rgba(110, 231, 183, 0.3);
+  --on-sandbox: #10100f;
+
+  /* Terminal Surface */
+  --terminal-bg: #0a0a09;
+  --terminal-bar: #151513;
+  --terminal-ink: #f0efe9;
+  --terminal-muted: #8c8b82;
+  --terminal-prompt: #6ee7b7;
+  --terminal-error: #fca5a5;
+}
