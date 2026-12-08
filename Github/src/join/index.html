@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Únete a Univers42</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Univers42</title>
 <style>
 :root {color-scheme:light dark;font:1rem/1.6 system-ui,sans-serif}
 body {max-width:38rem;margin:10vh auto;padding:1.5rem}
@@ -9,15 +9,15 @@ label {display:block;font-weight:650} input,button {font:inherit;padding:.6rem .
 input {box-sizing:border-box;width:100%} button {cursor:pointer} button:disabled {cursor:default}
 #matches {display:flex;flex-wrap:wrap;gap:.45rem} img {border-radius:50%}
 </style></head>
-<body><main><h1>Únete a Univers42</h1>
-<p><a href="https://github.com/orgs/Univers42/discussions/3">Pide tu invitación en GitHub Discussions</a>. Comenta «Quiero unirme a Univers42» desde tu cuenta de GitHub. Tu comentario será público.</p>
-<h2>Solicitud privada</h2>
-<p>¿Quieres crear proyectos con la comunidad? Selecciona tu cuenta y solicita una invitación como miembro.</p>
+<body><main><h1>Join Univers42</h1>
+<p><a href="https://github.com/orgs/Univers42/discussions/3">Request an invitation on GitHub Discussions</a>. Reply “I’d like to join Univers42” from your GitHub account. Your comment will be public.</p>
+<h2>Private request</h2>
+<p>Want to build projects with the community? Choose your GitHub account to request membership.</p>
 <form action="https://univers42-membership.growingblackbird32.chatgpt.site/join" method="post">
-<label for="github">Nombre de usuario de GitHub</label>
+<label for="github">GitHub username</label>
 <input id="github" name="github" autocomplete="off" maxlength="39" required>
 <input type="hidden" name="accountId" id="account-id">
-<p id="feedback" aria-live="polite">Escribe tu usuario para buscar tu perfil.</p><div id="matches"></div>
-<p>La solicitud llegará al panel privado de Univers42. Si se aprueba, GitHub enviará la invitación al correo de la cuenta seleccionada.</p>
-<button type="submit" id="submit-request" disabled>Enviar solicitud a Univers42</button>
+<p id="feedback" aria-live="polite">Type your username to find your profile.</p><div id="matches"></div>
+<p>A Univers42 owner will review your request privately. If approved, GitHub will email an invitation to the selected account.</p>
+<button type="submit" id="submit-request" disabled>Send request to Univers42</button>
 </form></main><script type="module" src="../src/js/membership-search.js"></script></body></html>

@@ -10,7 +10,7 @@ const parseForm = express.urlencoded({ extended: false, limit: '1kb' });
 
 function page(title, content) {
   return `<!doctype html>
-<html lang="es">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · Univers42</title>
@@ -54,7 +54,7 @@ export function registerMembershipRoutes(app, { directory, password }) {
     res.set('Cache-Control', 'no-store');
     res.set('X-Frame-Options', 'DENY');
     if (!password) {
-      return res.status(503).send(page('Solicitudes no disponibles', '<p>La recepción de solicitudes aún no está habilitada.</p>'));
+      return res.status(503).send(page('Membership requests unavailable', '<p>Membership requests are currently closed.</p>'));
     }
     next();
   });
@@ -64,35 +64,35 @@ export function registerMembershipRoutes(app, { directory, password }) {
   });
 
   app.get('/join', (_req, res) => {
-    res.send(page('Únete a Univers42', `
-      <p>Solicita una invitación para crear proyectos con nuestra comunidad. Un responsable de Univers42 revisará tu solicitud de forma privada.</p>
+    res.send(page('Join Univers42', `
+      <p>Request an invitation to build projects with our community. A Univers42 owner will review your request privately.</p>
       <form method="post" action="/join">
-        <label for="github">Nombre de usuario de GitHub</label>
-        <input id="github" name="github" placeholder="Busca tu cuenta" autocomplete="off" maxlength="39" required>
+        <label for="github">GitHub username</label>
+        <input id="github" name="github" placeholder="Find your account" autocomplete="off" maxlength="39" required>
         <input type="hidden" name="accountId" id="account-id">
-        <p id="feedback" aria-live="polite">Escribe tu usuario y selecciona tu perfil.</p>
+        <p id="feedback" aria-live="polite">Type your username and select your profile.</p>
         <div id="matches"></div>
-        <p>Tu solicitud llegará al panel privado de Univers42. Si se aprueba, GitHub enviará la invitación al correo asociado a la cuenta seleccionada.</p>
-        <button id="submit-request" disabled type="submit">Enviar solicitud a Univers42</button>
+        <p>Your request goes to the private Univers42 dashboard. If approved, GitHub will email the selected account an invitation.</p>
+        <button id="submit-request" disabled type="submit">Send request to Univers42</button>
       </form><script type="module" src="/join/search.js"></script>`));
   });
 
   app.post('/join', parseForm, async (req, res) => {
     const github = typeof req.body?.github === 'string' ? req.body.github.trim() : '';
     if (!handlePattern.test(github)) {
-      return res.status(400).send(page('Revisa tu nombre de usuario', '<p>Introduce tu usuario de GitHub sin @ ni enlaces.</p><a href="/join">Volver a la solicitud</a>'));
+      return res.status(400).send(page('Check your username', '<p>Enter your GitHub username without an @ or a link.</p><a href="/join">Return to the form</a>'));
     }
 
     try {
       const response = await fetch(`https://api.github.com/users/${github}`, { signal: AbortSignal.timeout(6000) });
-      if (response.status === 404) return res.status(400).send(page('Cuenta no encontrada', '<a href="/join">Volver a buscar</a>'));
+      if (response.status === 404) return res.status(400).send(page('Account not found', '<a href="/join">Search again</a>'));
       if (!response.ok) throw new Error('GitHub unavailable');
       const account = await response.json();
       if (account.type !== 'User' || String(account.id) !== req.body.accountId || account.login.toLowerCase() !== github.toLowerCase()) {
-        return res.status(400).send(page('Selecciona tu perfil de GitHub', '<a href="/join">Volver a buscar</a>'));
+        return res.status(400).send(page('Select your GitHub profile', '<a href="/join">Search again</a>'));
       }
     } catch {
-      return res.status(503).send(page('GitHub no está disponible', '<a href="/join">Volver a intentarlo</a>'));
+      return res.status(503).send(page('GitHub is unavailable', '<a href="/join">Try again</a>'));
     }
 
     const requests = readRequests();
@@ -100,7 +100,7 @@ export function registerMembershipRoutes(app, { directory, password }) {
       requests.push({ github, requestedAt: new Date().toISOString(), status: 'pending' });
       saveRequests(requests);
     }
-    res.send(page('Solicitud recibida', `<p>Tu solicitud para <strong>@${github}</strong> ha llegado al panel privado de administradores de Univers42.</p><p>Si la aprueban, busca el correo de invitación de GitHub para @${github} y abre el enlace para unirte.</p>`));
+    res.send(page('Request received', `<p>Your request for <strong>@${github}</strong> is in the private Univers42 review queue.</p><p>If approved, look for the GitHub invitation email for @${github} and open the link to join.</p>`));
   });
 
   app.use('/admin/membership', (req, res, next) => {
@@ -110,28 +110,28 @@ export function registerMembershipRoutes(app, { directory, password }) {
       return next();
     }
     res.set('WWW-Authenticate', 'Basic realm="Univers42 Membership"');
-    res.status(401).send('Acceso reservado a responsables de Univers42.');
+    res.status(401).send('Univers42 administrator access required.');
   });
 
   app.get('/admin/membership', (_req, res) => {
     const requests = readRequests();
     const pending = requests.filter((request) => request.status === 'pending');
     const reviewed = requests.filter((request) => request.status !== 'pending');
-    res.send(page('Solicitudes de Univers42', `
-      <p>Para aprobar una solicitud, busca el usuario en <a href="${peopleUrl}">Univers42 → People</a> y envía la invitación con el rol Member. Después, registra aquí el resultado.</p>
-      <h2>Pendientes</h2>
+    res.send(page('Univers42 membership requests', `
+      <p>To approve a request, find the user in <a href="${peopleUrl}">Univers42 → People</a> and send an invitation with the Member role. Then record the outcome here.</p>
+      <h2>Pending</h2>
       ${pending.length ? `<ul>${pending.map(({ github, requestedAt }) => `
         <li><a href="https://github.com/${github}">@${github}</a> · ${requestedAt.slice(0, 10)}
           <form method="post" action="/admin/membership">
             <input type="hidden" name="csrf" value="${csrfToken}">
             <input type="hidden" name="github" value="${github}">
-            <button name="status" value="invited">Registrar invitación enviada</button>
-            <button name="status" value="declined">Rechazar solicitud</button>
+            <button name="status" value="invited">Mark invitation as sent</button>
+            <button name="status" value="declined">Decline request</button>
           </form>
-        </li>`).join('')}</ul>` : '<p>No hay solicitudes pendientes.</p>'}
-      <h2>Revisadas</h2>
+        </li>`).join('')}</ul>` : '<p>No pending requests.</p>'}
+      <h2>Reviewed</h2>
       ${reviewed.length ? `<ul>${reviewed.map(({ github, status }) => `
-        <li>@${github} · ${status === 'invited' ? 'Invitación enviada' : 'Rechazada'}</li>`).join('')}</ul>` : '<p>Aún no hay solicitudes revisadas.</p>'}`));
+        <li>@${github} · ${status === 'invited' ? 'Invitation sent' : 'Declined'}</li>`).join('')}</ul>` : '<p>No reviewed requests yet.</p>'}`));
   });
 
   app.post('/admin/membership', parseForm, (req, res) => {

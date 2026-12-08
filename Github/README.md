@@ -1,24 +1,13 @@
-# Github
+# GitHub lecture
 
-## Únete a Univers42
+## Join Univers42
 
-[Solicita una invitación en la conversación de la comunidad](https://github.com/orgs/Univers42/discussions/3). Comenta desde tu cuenta de GitHub para que los responsables puedan revisar tu solicitud.
+To request a membership invitation, reply from your GitHub account in the [community discussion](https://github.com/orgs/Univers42/discussions/3). You can also use the [private request form](https://univers42.github.io/community/join/).
 
-[Solicitar acceso como miembro](https://univers42.github.io/Github/join/) · [Panel de administración](https://univers42-membership.growingblackbird32.chatgpt.site/admin/membership)
+Owners can review public replies in the discussion and private requests in the [admin dashboard](https://univers42-membership.growingblackbird32.chatgpt.site/admin/membership). Sign in to the dashboard with the authorized account. To approve a request, open [Univers42 → People](https://github.com/orgs/Univers42/people), choose **Invite member**, and invite the applicant’s username with the **Member** role. For private requests, record the outcome in the dashboard. Membership begins when the applicant accepts the invitation.
 
-Las personas que quieran colaborar pueden enviar su usuario de GitHub desde `/join`. Las solicitudes se guardan en una cola privada para revisión.
+## Run a separate Express instance
 
-La versión pública recibe solicitudes desde GitHub Pages y las guarda en el almacenamiento privado del servicio. El panel público de administración exige iniciar sesión con la cuenta autorizada.
-
-### Ejecutar una instancia independiente con Express
-
-1. Instala las dependencias con `npm install` y genera la presentación con `npm run build`.
-2. Ejecuta `npm start` en un servidor Node.js 20 con HTTPS. Configura `MEMBERSHIP_ADMIN_PASSWORD` con una contraseña aleatoria y `MEMBERSHIP_DATA_DIR` con una ruta persistente privada, fuera de `dist/` y `src/`. Usa una sola instancia del servidor para la cola.
-3. Comparte la URL pública del servidor terminada en `/join`. La presentación en GitHub Pages es estática. El formulario necesita el servidor Express.
-
-### Revisar solicitudes
-
-1. Abre `/admin/membership` en el mismo servidor. Usa `admin` como usuario y la contraseña de `MEMBERSHIP_ADMIN_PASSWORD`.
-2. Revisa el perfil del solicitante. El formulario recoge el usuario que introduce la persona. Las invitaciones solo las puede aceptar el titular de la cuenta en GitHub.
-3. Para aprobar una solicitud, abre [Univers42 → People](https://github.com/orgs/Univers42/people), selecciona **Invite member**, busca el usuario y envía la invitación con el rol **Member**.
-4. Registra la invitación en el panel o marca la solicitud como rechazada. GitHub añadirá a la persona cuando acepte la invitación.
+1. Use Node.js 20. Run `npm install` and `npm run build`.
+2. Set `MEMBERSHIP_ADMIN_PASSWORD` to a random password and `MEMBERSHIP_DATA_DIR` to a private, persistent directory outside `dist/` and `src/`. Run a single instance with `npm start` behind HTTPS.
+3. Share the server’s `/join` URL. Open `/admin/membership` on that server and sign in as `admin` with the configured password to review requests.

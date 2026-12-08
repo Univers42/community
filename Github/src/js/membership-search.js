@@ -22,19 +22,19 @@ input.addEventListener('input', () => {
   id.value = '';
   submit.disabled = true;
   const query = input.value.trim().replace(/^@/, '');
-  feedback.textContent = 'Escribe al menos dos caracteres o el usuario completo.';
+  feedback.textContent = 'Type your GitHub username.';
   if (!/^[a-z0-9-]+$/i.test(query)) return;
   search = new AbortController();
   const { signal } = search;
   timer = setTimeout(async () => {
-    feedback.textContent = 'Buscando en GitHub…';
+    feedback.textContent = 'Searching GitHub…';
     try {
       const params = new URLSearchParams({ q: query + ' in:login type:user', per_page: '6' });
       const response = await fetch('https://api.github.com/search/users?' + params, { signal });
       if (!response.ok) throw new Error();
       const { items } = await response.json();
       if (signal.aborted) return;
-      feedback.textContent = items.length ? 'Selecciona tu perfil.' : 'No se encontraron cuentas. Comprueba el usuario.';
+      feedback.textContent = items.length ? 'Select your profile.' : 'No matching accounts. Check the username.';
       for (const account of items) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -48,14 +48,14 @@ input.addEventListener('input', () => {
           link.rel = 'noopener';
           link.append(avatar(account), ' @' + account.login);
           results.replaceChildren(link);
-          feedback.textContent = 'Cuenta seleccionada';
+          feedback.textContent = 'Selected account';
           submit.disabled = false;
           submit.focus();
         });
         results.append(button);
       }
     } catch {
-      if (!signal.aborted) feedback.textContent = 'GitHub no pudo completar la búsqueda. Vuelve a intentarlo en un minuto.';
+      if (!signal.aborted) feedback.textContent = 'GitHub could not complete the search. Try again in a minute.';
     }
   }, 550);
 });

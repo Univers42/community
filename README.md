@@ -1,7 +1,7 @@
 # IDEAS
 
-## Únete a Univers42
+## Join Univers42
 
-[Solicita una invitación en GitHub Discussions](https://github.com/orgs/Univers42/discussions/3). Comenta «Quiero unirme a Univers42» desde tu cuenta de GitHub. Un responsable revisará tu solicitud.
+[Request an invitation on GitHub Discussions](https://github.com/orgs/Univers42/discussions/3). Reply “I’d like to join Univers42” from your GitHub account. A community owner will review your request.
 
-[Proyecto de la presentación de GitHub](./Github/) · [Abrir la presentación](https://univers42.github.io/Github/)
+[GitHub lecture project](./Github/) · [Open the presentation](https://univers42.github.io/community/)
