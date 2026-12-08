@@ -5,12 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'index.html'
-      - 'src/**'
-      - 'profiles/**'
-      - 'scripts/**'
-      - 'package.json'
-      - 'bun.lock'
+      - 'Github/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -34,11 +29,12 @@ jobs:
         with:
           node-version: 20
       - name: Build site
+        working-directory: Github
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: Github/dist
 
   deploy:
     environment:

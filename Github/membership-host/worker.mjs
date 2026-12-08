@@ -1,4 +1,4 @@
-const formUrl = 'https://univers42.github.io/Github/join/';
+const formUrl = 'https://univers42.github.io/community/join/';
 const profilePattern = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 const adminPath = '/admin/membership';
 
