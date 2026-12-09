@@ -1,15 +1,18 @@
 /**
  * Application Bootstrap
- * Initializes theme, slide navigation, contributors wall, and copy controls.
+ * Initializes theme, slide navigation, interactive simulators,
+ * contributors wall, and copy controls.
  */
 
 import { initTheme } from './theme.js';
 import { initNavigation } from './navigation.js';
 import { initContributorsWall, initCopyButtons } from './contributors.js';
+import { initInteractiveDemos } from './demos.js';
 
 function bootstrap() {
   initTheme();
   initCopyButtons();
+  initInteractiveDemos();
 
   let refreshWall = () => {};
 

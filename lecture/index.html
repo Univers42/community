@@ -30,14 +30,29 @@
       })();
     </script>
 
+    <!-- 2+1 Architectural Typography (Archivo + Public Sans + IBM Plex Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="src/styles/main.css" />
   </head>
   <body>
     <div class="app-shell">
-      <!-- Quiet Minimal Top Bar -->
+      <!-- 3-Zone Top Bar -->
       <header class="site-header">
         <div class="header-inner">
           <a href="#s1" class="brand-link" data-slide-link="0">Univers42</a>
+
+          <nav class="header-nav" aria-label="Actos de la presentación">
+            <a href="#s1" class="header-nav-link" data-slide-link="0" data-nav-range="0-3">01 · Inicio</a>
+            <a href="#s5" class="header-nav-link" data-slide-link="4" data-nav-range="4-7">02 · Flujo</a>
+            <a href="#s9" class="header-nav-link" data-slide-link="8" data-nav-range="8-10">03 · CI/CD</a>
+            <a href="#s12" class="header-nav-link" data-slide-link="11" data-nav-range="11-12">04 · Escala</a>
+          </nav>
 
           <button id="th" class="header-action" type="button" aria-label="Cambiar al tema oscuro">
             <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
@@ -57,69 +72,18 @@
 
       <!-- Responsive Slide Stage -->
       <main class="stage-main" id="stage">
-        <!-- Slide 1: Comunidad -->
+        <!-- Slide 01: Portada -->
         <section
           id="s1"
           class="slide is-active"
-          data-title="Requisitos para la presentación"
-          data-notes="Antes de empezar, pide al público que prepare primero su entorno local; Git es obligatorio y Make y Python son recomendados. Después, que cree una cuenta de GitHub si todavía no tiene una, abra el repositorio de la comunidad y solicite una invitación desde el formulario indicado."
-        >
-          <div class="join-poster">
-            <div class="join-copy">
-              <div class="slide-header">
-                <span class="kicker">Antes de empezar</span>
-                <h2 class="slide-title">Prepara tu entorno.</h2>
-              </div>
-
-              <ol class="join-steps">
-                <li>
-                  <span class="join-step-number tabular-nums" aria-hidden="true">01</span>
-                  <div>
-                    <strong>Prepara un entorno local</strong>
-                    <span>Git es obligatorio; Make y Python son recomendados.</span>
-                  </div>
-                </li>
-                <li>
-                  <span class="join-step-number tabular-nums" aria-hidden="true">02</span>
-                  <div>
-                    <strong>Crea una cuenta de GitHub</strong>
-                    <a href="https://github.com/signup">github.com/signup</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="join-step-number tabular-nums" aria-hidden="true">03</span>
-                  <div>
-                    <strong>Abre el repositorio</strong>
-                    <a href="https://github.com/Univers42/community">github.com/Univers42/community</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="join-step-number tabular-nums" aria-hidden="true">04</span>
-                  <div>
-                    <strong>Solicita una invitación a la comunidad</strong>
-                    <a href="https://univers42.github.io/community/join/">univers42.github.io/community/join</a>
-                  </div>
-                </li>
-              </ol>
-            </div>
-
-            <figure class="join-qr">
-              <img src="src/assets/community-qr.png" alt="Código QR para solicitar una invitación a la comunidad Univers42" width="264" height="264" />
-              <figcaption>Escanea para solicitar una invitación</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- Slide 2: Presentación -->
-        <section
-          id="s2"
-          class="slide"
+          data-act="Acto I · Apertura"
           data-title="GitHub: La editorial con revisión por pares"
-          data-notes="Sin bromas al inicio. Espera a que haya silencio. Presenta el recorrido de hoy: partiremos del límite que tiene Git al trabajar en equipo y descubriremos progresivamente cómo GitHub lo resuelve con Issues, ramas aisladas, pull requests, integración controlada, automatización segura por diseño y organización con Projects."
+          data-notes="Espera a que la sala esté en silencio. Presenta la tesis central: GitHub convierte el código local en un proceso editorial verificable con Issues, ramas aisladas, pull requests, automatización CI/CD y organización con Projects."
         >
           <div class="hero-poster">
             <div class="hero-copy">
               <div class="slide-header">
+                <span class="kicker">Univers42 · Sesión en directo</span>
                 <h1 class="hero-title">Git<span class="accent-dot">Hub</span>.</h1>
                 <p class="lead">
                   Colaborar sin pisarse.<br />
@@ -128,59 +92,119 @@
               </div>
 
               <div class="hero-actions">
-                <button type="button" class="primary-cta" data-slide-link="2">
-                  <span>Empezar</span>
+                <button type="button" class="primary-cta" data-slide-link="1">
+                  <span>Preparar entorno</span>
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
                     <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
                   </svg>
                 </button>
+                <button type="button" class="secondary-cta" data-slide-link="2">
+                  Ir directo al tema
+                </button>
               </div>
 
-              <a class="hero-repository" href="https://github.com/Univers42/community">
-                <span class="hero-repository-label">Repositorio de la comunidad</span>
-                <strong>github.com/Univers42/community</strong>
-              </a>
+              <div class="hero-meta-strip">
+                <span>Repositorio oficial</span>
+                <span aria-hidden="true">·</span>
+                <a href="https://github.com/Univers42/community" target="_blank" rel="noopener noreferrer">github.com/Univers42/community</a>
+                <span aria-hidden="true">·</span>
+                <span>13 diapositivas</span>
+              </div>
             </div>
 
             <aside class="hero-presenters" aria-labelledby="hero-presenters-title">
-              <div class="hero-presenters-heading">
-                <h2 id="hero-presenters-title">Presentan</h2>
-                <span>Univers42</span>
+              <div>
+                <div class="hero-presenters-heading">
+                  <h2 id="hero-presenters-title">Presentan</h2>
+                  <span>Univers42</span>
+                </div>
+                <div class="hero-contributors">
+                  <a class="hero-contributor" href="https://github.com/SMOSTAFAH1" target="_blank" rel="noopener noreferrer">
+                    <img src="https://github.com/SMOSTAFAH1.png?size=96" alt="Avatar de SMOSTAFAH1" width="48" height="48" referrerpolicy="no-referrer" />
+                    <span class="hero-contributor-handle">@SMOSTAFAH1</span>
+                    <span class="hero-contributor-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="hero-contributor" href="https://github.com/LESdylan" target="_blank" rel="noopener noreferrer">
+                    <img src="https://github.com/LESdylan.png?size=96" alt="Avatar de LESdylan" width="48" height="48" referrerpolicy="no-referrer" />
+                    <span class="hero-contributor-handle">@LESdylan</span>
+                    <span class="hero-contributor-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="hero-contributor" href="https://github.com/d3bvstack" target="_blank" rel="noopener noreferrer">
+                    <img src="https://github.com/d3bvstack.png?size=96" alt="Avatar de d3bvstack" width="48" height="48" referrerpolicy="no-referrer" />
+                    <span class="hero-contributor-handle">@d3bvstack</span>
+                    <span class="hero-contributor-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
-              <div class="hero-contributors">
-                <a class="hero-contributor" href="https://github.com/SMOSTAFAH1">
-                  <img src="https://github.com/SMOSTAFAH1.png?size=96" alt="" width="52" height="52" />
-                  <span class="hero-contributor-handle">@SMOSTAFAH1</span>
-                  <span class="hero-contributor-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="hero-contributor" href="https://github.com/LESdylan">
-                  <img src="https://github.com/LESdylan.png?size=96" alt="" width="52" height="52" />
-                  <span class="hero-contributor-handle">@LESdylan</span>
-                  <span class="hero-contributor-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="hero-contributor" href="https://github.com/d3bvstack">
-                  <img src="https://github.com/d3bvstack.png?size=96" alt="" width="52" height="52" />
-                  <span class="hero-contributor-handle">@d3bvstack</span>
-                  <span class="hero-contributor-arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
+
+              <p class="hero-agenda-foot">
+                01 Inicio · 02 Flujo editorial · 03 Seguro por diseño · 04 Escala
+              </p>
             </aside>
           </div>
         </section>
 
-        <!-- Slide 2: Problema que presenta Git -->
+        <!-- Slide 02: Prepara tu entorno -->
+        <section
+          id="s2"
+          class="slide"
+          data-act="Acto I · Apertura"
+          data-title="01 · Prepara tu entorno"
+          data-notes="Da dos minutos al público para verificar Git en su máquina, crear cuenta en GitHub y pedir acceso en GitHub Discussions o escaneando el código QR."
+        >
+          <div class="slide-header">
+            <span class="kicker">01 · Requisitos previos</span>
+            <h2 class="slide-title">Prepara tu entorno en 3 pasos.</h2>
+          </div>
+
+          <div class="join-poster">
+            <ol class="join-steps">
+              <li class="join-step-item">
+                <span class="join-step-number tabular-nums" aria-hidden="true">01</span>
+                <div class="join-step-copy">
+                  <strong>Prepara tu entorno local</strong>
+                  <span>Git es obligatorio; Make y Python son recomendados.</span>
+                </div>
+              </li>
+
+              <li class="join-step-item">
+                <span class="join-step-number tabular-nums" aria-hidden="true">02</span>
+                <div class="join-step-copy">
+                  <strong>Crea una cuenta de GitHub</strong>
+                  <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">github.com/signup</a>
+                </div>
+              </li>
+
+              <li class="join-step-item">
+                <span class="join-step-number tabular-nums" aria-hidden="true">03</span>
+                <div class="join-step-copy">
+                  <strong>Pide acceso en GitHub Discussions</strong>
+                  <a href="https://github.com/orgs/Univers42/discussions/3" target="_blank" rel="noopener noreferrer">github.com/orgs/Univers42/discussions/3</a>
+                </div>
+              </li>
+            </ol>
+
+            <figure class="join-qr">
+              <img src="src/assets/community-qr.png" alt="Código QR para solicitar una invitación a la comunidad Univers42" width="220" height="220" referrerpolicy="no-referrer" />
+              <figcaption>Escanea para solicitar una invitación</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Slide 03: El límite de Git en equipo -->
         <section
           id="s3"
           class="slide"
-          data-title="01 · El problema que presenta Git"
-          data-notes="Primera idea: Git guarda el historial completo en tu propio equipo, pero es distribuido y local por naturaleza. Sin un espacio compartido, si Alicia y David editan la línea 12 a las 3:00 p. m. en sus copias locales, dos cambios simultáneos chocan. Pregunta: ¿cómo acuerdan cuál es el código correcto sin pisarse? Espera 7 segundos completos y escucha una o dos respuestas."
+          data-act="Acto I · Apertura"
+          data-title="02 · El problema que presenta Git"
+          data-notes="Git es local y distribuido por naturaleza. Sin un espacio compartido, si Alicia y David editan la línea 12 a las 15:00 en sus copias locales, ambos cambios chocan. Pregunta al grupo cómo acuerdan cuál es el correcto sin pisarse y espera 7 segundos."
         >
           <div class="slide-header">
-            <span class="kicker">01 · El problema que presenta Git</span>
+            <span class="kicker">02 · El problema que presenta Git</span>
             <h2 class="slide-title">Git guarda tu historial. ¿Y el de tu <span class="highlight">equipo</span>?</h2>
           </div>
 
-          <div class="conflict-grid">
+          <div class="conflict-grid" data-state="conflict">
             <article class="conflict-pane">
               <div class="conflict-card-head">
                 <span class="conflict-author">Alicia</span>
@@ -190,9 +214,7 @@
             </article>
 
             <div class="conflict-divider" role="status" aria-label="Conflicto de integración">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-              </svg>
+              <span aria-hidden="true">✕</span>
               <span>Conflicto</span>
             </div>
 
@@ -206,15 +228,16 @@
           </div>
         </section>
 
-        <!-- Slide 3: Git vs. GitHub -->
+        <!-- Slide 04: Git vs. GitHub -->
         <section
           id="s4"
           class="slide"
-          data-title="02 · Git vs. GitHub"
-          data-notes="Marca la diferencia. Git es el cuaderno de papel en tu mesa: privado, local, permite viajar en el tiempo entre versiones. GitHub es la editorial con revisión por pares: aporta un punto común en la nube, identidad, conversación, permisos y verificación automática antes de publicar. GitHub no es Google Drive."
+          data-act="Acto I · Apertura"
+          data-title="03 · Git vs. GitHub"
+          data-notes="Marca la frontera conceptual con claridad: Git es tu cuaderno privado de versiones en local; GitHub es la editorial compartida con identidad, revisión por pares, permisos y reglas automáticas."
         >
           <div class="slide-header">
-            <span class="kicker">02 · La diferencia</span>
+            <span class="kicker">03 · La diferencia clave</span>
             <h2 class="slide-title">Git no es GitHub.</h2>
           </div>
 
@@ -228,14 +251,17 @@
                     <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
                   </svg>
                 </div>
-                <span class="compare-role">Herramienta / Local</span>
+                <span class="compare-role">Herramienta · Local</span>
               </div>
               <h3 class="compare-title">Git</h3>
               <p class="compare-subtitle">Tu cuaderno de notas privado</p>
+
               <ul class="compare-traits">
                 <li>Local</li>
+                <li>·</li>
                 <li>Sin conexión</li>
-                <li>Viajar en el tiempo</li>
+                <li>·</li>
+                <li>Viaje en el tiempo</li>
               </ul>
             </article>
 
@@ -251,230 +277,267 @@
                     <polygon points="12 2 20 7 4 7" />
                   </svg>
                 </div>
-                <span class="compare-role">Plataforma / Compartida</span>
+                <span class="compare-role">Plataforma · Compartida</span>
               </div>
               <h3 class="compare-title">GitHub</h3>
               <p class="compare-subtitle">La editorial con revisión por pares</p>
+
               <ul class="compare-traits">
                 <li>Remoto</li>
+                <li>·</li>
                 <li>Consenso</li>
+                <li>·</li>
                 <li>Automatización</li>
               </ul>
             </article>
           </div>
         </section>
 
-        <!-- Slide 4: Issues — Concepto -->
+        <!-- Slide 05: Issues — Anatomía (#42) -->
         <section
           id="s5"
           class="slide"
-          data-title="03 · Issues: definir el problema"
-          data-notes="Antes de abrir el editor, el equipo acuerda qué problema va a resolver. Un Issue fija qué falta o falla, permite debatir el alcance antes de picar código y asigna un número único (#42) que servirá como hilo conductor hasta producción."
+          data-act="Acto II · Flujo editorial"
+          data-title="04 · Issues: definir el problema (#42)"
+          data-notes="Antes de abrir el editor, el equipo acuerda qué va a construir. Señala las tres piezas en el Issue #42: identificador único que conecta todo el flujo, problema concreto y criterios verificables."
         >
           <div class="slide-header">
-            <span class="kicker">03 · Issues</span>
+            <span class="kicker">04 · Issues · El punto de partida</span>
             <h2 class="slide-title">Primero define el problema.</h2>
           </div>
 
-          <div class="pillars-grid">
-            <article class="flow-step">
-              <span class="step-index tabular-nums">01</span>
-              <h3 class="step-title">Problema</h3>
-              <p class="step-desc">Qué falta o qué falla</p>
-            </article>
-            <article class="flow-step">
-              <span class="step-index tabular-nums">02</span>
-              <h3 class="step-title">Criterios</h3>
-              <p class="step-desc">Cómo sabremos que está listo</p>
-            </article>
-            <article class="flow-step is-outcome">
-              <span class="step-index tabular-nums">03</span>
-              <h3 class="step-title">Identificador</h3>
-              <p class="step-desc">Un número único (<code class="inline-code">#42</code>) para todo el ciclo</p>
+          <div class="issue-grid">
+            <div class="stack-list">
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">01</span>
+                <div>
+                  <strong class="row-title">Identificador único (#42)</strong>
+                  <span class="row-desc">Conecta el problema con la rama, el Pull Request y el historial final.</span>
+                </div>
+              </article>
+
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">02</span>
+                <div>
+                  <strong class="row-title">Problema concreto</strong>
+                  <span class="row-desc">Resume qué falta o qué falla antes de escribir código.</span>
+                </div>
+              </article>
+
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">03</span>
+                <div>
+                  <strong class="row-title">Criterios de aceptación</strong>
+                  <span class="row-desc">Lista verificable para saber cuándo el cambio está listo.</span>
+                </div>
+              </article>
+            </div>
+
+            <article class="issue-card" aria-label="Ejemplo de Issue en GitHub">
+              <div>
+                <div class="issue-card-head">
+                  <span>Issue #42 · Enlace permanente</span>
+                  <span class="status-tag is-valid">✓ Abierto</span>
+                </div>
+                <h3 class="issue-title">Añadir perfil al muro de colaboradores</h3>
+              </div>
+
+              <ul class="issue-checklist">
+                <li>[ ] Crear <code class="inline-code">profiles/&lt;usuario&gt;.json</code> válido</li>
+                <li>[ ] Validar formato con la acción de CI</li>
+                <li>[ ] Aparecer en el muro tras el merge</li>
+              </ul>
+
+              <div class="issue-meta">
+                <span>Autor: @alicia</span>
+                <span>·</span>
+                <span>Etiqueta: feature</span>
+                <span>·</span>
+                <span>Asignado: @d3bvstack</span>
+              </div>
             </article>
           </div>
         </section>
 
-        <!-- Slide 5: Issues — Anatomía visual -->
+        <!-- Slide 06: Ramas (Branches) — Simulador SVG paso a paso -->
         <section
           id="s6"
           class="slide"
-          data-title="03 · Ejemplo de Issue (#42)"
-          data-notes="Señala cada parte en pantalla: el número #42 y el estado Abierto arriba; el título breve y los criterios verificables ([ ]) como lista de comprobación; y abajo los metadatos de autoría, etiqueta y responsable. Explica que el identificador #42 conectará directamente con la rama y el pull request."
+          data-act="Acto II · Flujo editorial"
+          data-format="demo"
+          data-title="05 · Ramas: experimentar aislado"
+          data-notes="Recorre los cuatro pasos del simulador para demostrar la regla de oro: main es la estantería pública y nunca experimentamos sobre ella. Cada cambio nace en su propia rama aislada desde el Issue #42."
         >
-          <div class="slide-header">
-            <span class="kicker">03 · Issues · Ejemplo</span>
-            <h2 class="slide-title">Anatomía de un Issue.</h2>
-          </div>
-
-          <article class="issue-card" aria-label="Ejemplo de Issue en GitHub">
-            <div>
-              <div class="issue-card-head">
-                <span>Issue #42</span>
-                <span class="issue-badge">Abierto</span>
-              </div>
-              <h3 class="issue-title">Añadir perfil al muro de colaboradores</h3>
+          <div class="slide-head-row">
+            <div class="slide-header">
+              <span class="kicker">05 · Ramas (Branches)</span>
+              <h2 class="slide-title">Crea una rama aislada desde el Issue.</h2>
             </div>
 
-            <ul class="issue-checklist">
-              <li>[ ] Crear <code class="inline-code">profiles/&lt;usuario&gt;.json</code> válido</li>
-              <li>[ ] Aparece en el muro tras el merge</li>
-            </ul>
-
-            <div class="issue-meta">
-              <span>Autor: @alicia</span>
-              <span>Etiqueta: feature</span>
-              <span>Asignado: @david</span>
+            <div class="segmented-bar" role="group" aria-label="Pasos del simulador de ramas">
+              <button type="button" class="seg-btn" data-branch-step="1" aria-pressed="true">1. Base main</button>
+              <button type="button" class="seg-btn" data-branch-step="2" aria-pressed="false">2. Crear rama</button>
+              <button type="button" class="seg-btn" data-branch-step="3" aria-pressed="false">3. Commits</button>
+              <button type="button" class="seg-btn" data-branch-step="4" aria-pressed="false">4. Abrir PR</button>
             </div>
-          </article>
-        </section>
-
-        <!-- Slide 5: Branches (Crear rama a partir del issue) -->
-        <section
-          id="s7"
-          class="slide"
-          data-title="04 · Ramas: experimentar aislado"
-          data-notes="Con el Issue #42 definido, creamos una rama dedicada directamente desde él (por ejemplo, 42-perfil-d3bvstack) para experimentar sin tocar main. Remarca la regla de oro: main es la estantería pública y nunca experimentamos sobre ella. La rama aísla tus pruebas; si algo sale mal, se descarta sin afectar a nadie."
-        >
-          <div class="slide-header">
-            <span class="kicker">04 · Ramas (Branches)</span>
-            <h2 class="slide-title">Crea una rama desde el Issue.</h2>
           </div>
 
           <div class="graph-panel">
             <svg
               class="branch-svg"
-              viewBox="0 0 960 320"
+              viewBox="0 0 960 300"
               role="img"
-              aria-label="Desde el commit de main enlazado al Issue #42 nace la rama aislada 42-perfil-d3bvstack, cuyos cambios luego se proponen mediante un Pull Request hacia main"
+              aria-label="Diagrama interactivo de ramas mostrando main intacta y la rama aislada 42-perfil-d3bvstack"
             >
-              <!-- Main track (bottom) -->
-              <line x1="36" y1="250" x2="924" y2="250" stroke="var(--ink-muted)" stroke-width="4" />
-
-              <!-- Branch divergence path -->
-              <path
-                d="M250 234L310 128H604"
-                fill="none"
-                stroke="var(--ink)"
-                stroke-width="4.5"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
-              />
-
-              <!-- Dashed Pull Request proposal path -->
-              <path
-                d="M604 128H706V220"
-                fill="none"
-                stroke="var(--signal)"
-                stroke-width="4"
-                stroke-dasharray="9 7"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
-              />
-              <polygon points="698,216 714,216 706,229" fill="var(--signal)" />
-
-              <!-- Main commit nodes -->
-              <g stroke="var(--ink)" stroke-width="3" fill="var(--surface)">
-                <rect x="76" y="234" width="32" height="32" />
-                <rect x="224" y="234" width="32" height="32" stroke-width="3.5" />
-              </g>
-              <!-- Target slot on main (future merge via PR) -->
-              <rect
-                x="690"
-                y="234"
-                width="32"
-                height="32"
-                fill="var(--signal-soft)"
-                stroke="var(--signal)"
-                stroke-width="3"
-                stroke-dasharray="6 4"
-              />
-
-              <!-- Feature branch commit nodes -->
-              <g stroke="var(--signal)" stroke-width="3" fill="var(--signal-soft)">
-                <rect x="376" y="112" width="32" height="32" />
-                <rect x="520" y="112" width="32" height="32" />
+              <!-- Step 1: Main Track (always visible) -->
+              <g class="branch-step-layer is-visible" data-branch-layer="1">
+                <line x1="36" y1="230" x2="924" y2="230" stroke="var(--ink-muted)" stroke-width="4" />
+                <g stroke="var(--ink)" stroke-width="3" fill="var(--surface)">
+                  <rect x="76" y="214" width="32" height="32" />
+                  <rect x="224" y="214" width="32" height="32" stroke-width="3.5" />
+                </g>
+                <text x="36" y="280" fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="700" font-size="18">MAIN · PRODUCCIÓN INTACTA</text>
               </g>
 
-              <!-- Callout 1: Issue #42 -> divergence commit -->
-              <g>
-                <rect x="36" y="28" width="212" height="74" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" />
-                <path d="M142 102V176H240V222" fill="none" stroke="var(--ink)" stroke-width="2" />
-                <polygon points="234,218 246,218 240,229" fill="var(--ink)" />
+              <!-- Step 2: Divergence from Issue #42 -->
+              <g class="branch-step-layer" data-branch-layer="2">
+                <path
+                  d="M250 214L310 116H604"
+                  fill="none"
+                  stroke="var(--ink)"
+                  stroke-width="4.5"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                />
+                <rect x="36" y="20" width="212" height="68" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" />
+                <path d="M142 88V158H240V202" fill="none" stroke="var(--ink)" stroke-width="2" />
+                <polygon points="234,198 246,198 240,209" fill="var(--ink)" />
+                <rect x="306" y="20" width="348" height="42" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="2" />
+                <text x="52" y="50" fill="var(--signal)" font-family="var(--font-mono)" font-weight="700" font-size="18">ISSUE #42</text>
+                <text x="52" y="74" fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="700" font-size="14">ORIGEN DE LA RAMA</text>
+                <text x="322" y="47" fill="var(--ink)" font-family="var(--font-mono)" font-weight="700" font-size="18">RAMA: 42-PERFIL-D3BVSTACK</text>
               </g>
 
-              <!-- Branch title tag -->
-              <rect x="306" y="28" width="346" height="44" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="2" />
-
-              <!-- Callout 2: Pull Request -> dashed proposal line -->
-              <g>
-                <rect x="744" y="128" width="204" height="74" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="2" />
-                <line x1="744" y1="165" x2="712" y2="165" stroke="var(--signal)" stroke-width="2" />
-                <rect x="702" y="161" width="8" height="8" fill="var(--signal)" />
+              <!-- Step 3: Isolated Commits on Feature Branch -->
+              <g class="branch-step-layer" data-branch-layer="3">
+                <g stroke="var(--signal)" stroke-width="3" fill="var(--signal-soft)">
+                  <rect x="376" y="100" width="32" height="32" />
+                  <rect x="520" y="100" width="32" height="32" />
+                </g>
+                <text x="376" y="164" fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="700" font-size="15">EXPERIMENTOS AISLADOS</text>
               </g>
 
-              <!-- Typography -->
-              <g font-family="var(--font-mono)" font-weight="700">
-                <text x="52" y="60" fill="var(--signal)" font-size="19">ISSUE #42</text>
-                <text x="52" y="86" fill="var(--ink-muted)" font-size="15">ORIGEN DE LA RAMA</text>
-
-                <text x="322" y="57" fill="var(--ink)" font-size="19">RAMA: 42-PERFIL-D3BVSTACK</text>
-                <text x="376" y="176" fill="var(--ink-muted)" font-size="16">EXPERIMENTOS AISLADOS</text>
-
-                <text x="760" y="160" fill="var(--signal)" font-size="19">PULL REQUEST</text>
-                <text x="760" y="186" fill="var(--ink)" font-size="15">PROPONE MERGE</text>
-
-                <text x="36" y="302" fill="var(--ink-muted)" font-size="20">MAIN · PRODUCCIÓN INTACTA</text>
+              <!-- Step 4: PR Proposal back to main -->
+              <g class="branch-step-layer" data-branch-layer="4">
+                <path
+                  d="M604 116H706V200"
+                  fill="none"
+                  stroke="var(--signal)"
+                  stroke-width="4"
+                  stroke-dasharray="9 7"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                />
+                <polygon points="698,196 714,196 706,209" fill="var(--signal)" />
+                <rect
+                  x="690"
+                  y="214"
+                  width="32"
+                  height="32"
+                  fill="var(--signal-soft)"
+                  stroke="var(--signal)"
+                  stroke-width="3"
+                  stroke-dasharray="6 4"
+                />
+                <rect x="744" y="116" width="204" height="68" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="2" />
+                <line x1="744" y1="150" x2="712" y2="150" stroke="var(--signal)" stroke-width="2" />
+                <rect x="702" y="146" width="8" height="8" fill="var(--signal)" />
+                <text x="760" y="146" fill="var(--signal)" font-family="var(--font-mono)" font-weight="700" font-size="18">PULL REQUEST</text>
+                <text x="760" y="170" fill="var(--ink)" font-family="var(--font-mono)" font-weight="700" font-size="14">PROPONE MERGE</text>
               </g>
             </svg>
           </div>
+
+          <div class="demo-note-bar">
+            <span id="branch-caption">
+              <strong>Paso 1 · Base segura:</strong> <code class="inline-code">main</code> contiene la versión estable en producción.
+            </span>
+            <span id="branch-badge" class="status-tag is-valid">✓ main protegida</span>
+          </div>
         </section>
 
-        <!-- Slide 6: Pull Request (Propuesta de solución) -->
+        <!-- Slide 07: Pull Request — Propuesta y Diff -->
         <section
-          id="s8"
+          id="s7"
           class="slide"
-          data-title="05 · Pull Request: propuesta de solución"
-          data-notes="Cuando el experimento funciona en la rama, llega el Pull Request: comparas tu rama contra main, enlazas Closes #42 y abres la revisión por pares. Muestra exactamente qué líneas cambian (el diff), permite comentarios en línea y actualiza la propuesta automáticamente con cada nuevo commit."
+          data-act="Acto II · Flujo editorial"
+          data-title="06 · Pull Request: revisión por pares"
+          data-notes="Cuando el experimento funciona en la rama, el Pull Request abre la revisión por pares: enlaza Closes #42, muestra el diff línea a línea, permite comentarios y se actualiza con cada nuevo commit."
         >
           <div class="slide-header">
-            <span class="kicker">05 · Pull Request (PR)</span>
+            <span class="kicker">06 · Pull Request (PR)</span>
             <h2 class="slide-title">Propón la solución para revisarla.</h2>
           </div>
 
-          <div class="flow-grid">
-            <article class="flow-step">
-              <span class="step-index tabular-nums">01</span>
-              <h3 class="step-title">Propuesta</h3>
-              <p class="step-desc">Explica qué resuelve y enlaza el Issue <code class="inline-code">Closes #42</code></p>
+          <div class="pr-layout">
+            <article class="pr-panel" aria-label="Ejemplo de Pull Request en GitHub">
+              <div class="pr-panel-head">
+                <div>
+                  <div class="pr-title-text">PR #43 · Añadir perfil @d3bvstack</div>
+                  <div class="pr-submeta">42-perfil-d3bvstack → main · Closes #42</div>
+                </div>
+                <span class="status-tag is-valid">✓ Listo para revisar</span>
+              </div>
+
+              <pre class="diff-block"><code><span class="diff-line">+++ b/profiles/d3bvstack.json</span>
+<span class="diff-line is-add">+ { "github": "d3bvstack" }</span></code></pre>
+
+              <div class="pr-review-thread">
+                <div class="pr-comment">
+                  <div class="pr-comment-author">@alicia · Revisora</div>
+                  <div>
+                    Formato correcto y enlazado al Issue <code class="inline-code">#42</code>. Cada nuevo commit en la rama actualiza este diff.
+                  </div>
+                </div>
+              </div>
             </article>
-            <article class="flow-step">
-              <span class="step-index tabular-nums">02</span>
-              <h3 class="step-title">Diff visible</h3>
-              <p class="step-desc">Muestra línea a línea qué entra y qué sale</p>
-            </article>
-            <article class="flow-step">
-              <span class="step-index tabular-nums">03</span>
-              <h3 class="step-title">Revisión</h3>
-              <p class="step-desc">El equipo comenta, pregunta o sugiere ajustes</p>
-            </article>
-            <article class="flow-step is-outcome">
-              <span class="step-index tabular-nums">04</span>
-              <h3 class="step-title">Iteración</h3>
-              <p class="step-desc">Cada nuevo commit en la rama actualiza el PR</p>
-            </article>
+
+            <div class="stack-list">
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">01</span>
+                <div>
+                  <strong class="row-title">Contexto y enlace</strong>
+                  <span class="row-desc">Con <code class="inline-code">Closes #42</code> el PR queda ligado al Issue de origen.</span>
+                </div>
+              </article>
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">02</span>
+                <div>
+                  <strong class="row-title">Diff verificable</strong>
+                  <span class="row-desc">Muestra línea a línea qué entra (<code class="inline-code">+</code>) y qué sale (<code class="inline-code">-</code>).</span>
+                </div>
+              </article>
+              <article class="takeaway-row">
+                <span class="takeaway-num tabular-nums" aria-hidden="true">03</span>
+                <div>
+                  <strong class="row-title">Iteración continua</strong>
+                  <span class="row-desc">El equipo comenta en línea y cada nuevo commit actualiza el PR.</span>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
-        <!-- Slide 7: Integración en producción (Aprobación y merge) -->
+        <!-- Slide 08: Integración en producción -->
         <section
-          id="s9"
+          id="s8"
           class="slide"
-          data-title="06 · Integración en producción"
-          data-notes="Aquí ocurre la entrega real del cambio: solo tras la aprobación del equipo, el cambio pasa de la rama temporal a main. Una persona revisora valida la propuesta, quien mantiene el repositorio ejecuta el merge, el Issue #42 se cierra automáticamente y la rama temporal se limpia sin dejar basura."
+          data-act="Acto II · Flujo editorial"
+          data-title="07 · Integración en producción"
+          data-notes="Aquí ocurre la entrega real: solo tras la revisión aprobada y los checks en verde, la rama se fusiona en main, el Issue #42 se cierra automáticamente y la rama temporal se limpia."
         >
           <div class="slide-header">
-            <span class="kicker">06 · Integración en producción</span>
+            <span class="kicker">07 · Integración en producción</span>
             <h2 class="slide-title">Aprobación y merge a producción.</h2>
           </div>
 
@@ -482,35 +545,36 @@
             <article class="flow-step">
               <span class="step-index tabular-nums">01</span>
               <h3 class="step-title">Aprobación</h3>
-              <p class="step-desc">Al menos una revisión positiva valida la solución</p>
+              <p class="step-desc">Al menos una revisión positiva valida la solución propuesta.</p>
             </article>
             <article class="flow-step">
               <span class="step-index tabular-nums">02</span>
-              <h3 class="step-title">Merge</h3>
-              <p class="step-desc">Los cambios se integran de forma atómica en <code class="inline-code">main</code></p>
+              <h3 class="step-title">Merge atómico</h3>
+              <p class="step-desc">Los cambios probados entran juntos en la rama <code class="inline-code">main</code>.</p>
             </article>
             <article class="flow-step">
               <span class="step-index tabular-nums">03</span>
-              <h3 class="step-title">Cierre</h3>
-              <p class="step-desc">El Issue #42 se cierra solo y queda enlazado</p>
+              <h3 class="step-title">Cierre limpio</h3>
+              <p class="step-desc">El Issue <code class="inline-code">#42</code> se cierra solo y se borra la rama temporal.</p>
             </article>
             <article class="flow-step is-outcome">
               <span class="step-index tabular-nums">04</span>
               <h3 class="step-title">Producción</h3>
-              <p class="step-desc"><code class="inline-code">main</code> avanza con historial limpio y auditable</p>
+              <p class="step-desc"><code class="inline-code">main</code> avanza con historial trazable y auditable.</p>
             </article>
           </div>
         </section>
 
-        <!-- Slide 8: Automatización (Seguro por Diseño) -->
+        <!-- Slide 09: Automatización — Seguro por diseño -->
         <section
-          id="s10"
+          id="s9"
           class="slide"
-          data-title="07 · Automatización: seguro por diseño"
-          data-notes="Pregunta al grupo: ¿qué pasa si alguien olvida pedir revisión, hace push directo a main o sube un JSON roto? El repositorio protege main por diseño: bloquea atajos, verifica cada PR y despliega solo lo válido. Primero, un ruleset en main impide saltarse el PR. Segundo, Actions ejecuta verificaciones CI en cada PR. Tercero, tras el merge a main, CD compila y despliega automáticamente."
+          data-act="Acto III · Seguro por diseño"
+          data-title="08 · Automatización: seguro por diseño"
+          data-notes="Pregunta al grupo: ¿qué pasa si alguien olvida pedir revisión o sube un JSON roto? El repositorio no depende de la memoria: rulesets bloquean atajos, CI verifica cada PR y CD despliega solo lo válido."
         >
           <div class="slide-header">
-            <span class="kicker">07 · Automatización · Seguro por diseño</span>
+            <span class="kicker">08 · Automatización · Seguro por diseño</span>
             <h2 class="slide-title">Reglas automáticas, no buena memoria.</h2>
           </div>
 
@@ -521,50 +585,49 @@
               <p class="step-desc">
                 Prohíbe el push directo a <code class="inline-code">main</code> y exige Pull Request más aprobaciones obligatorias.
               </p>
-              <span class="pillar-tag">Preventivo · Reglas de rama</span>
+              <span class="pillar-foot">Preventivo · Regla de rama</span>
             </article>
 
             <article class="flow-step">
               <span class="step-index tabular-nums">02</span>
               <h3 class="step-title">Verificaciones CI</h3>
               <p class="step-desc">
-                Cada PR dispara <code class="inline-code">validate-profile.yml</code> para comprobar formato y reglas antes del merge.
+                Cada PR ejecuta <code class="inline-code">validate-profile.yml</code> para validar formato y reglas antes del merge.
               </p>
-              <span class="pillar-tag">Integración continua · En el PR</span>
+              <span class="pillar-foot">Integración continua · En el PR</span>
             </article>
 
             <article class="flow-step is-outcome">
               <span class="step-index tabular-nums">03</span>
               <h3 class="step-title">Despliegue CD</h3>
               <p class="step-desc">
-                Cada push o merge a <code class="inline-code">main</code> ejecuta <code class="inline-code">deploy-pages.yml</code> y publica el sitio.
+                Cada merge a <code class="inline-code">main</code> dispara <code class="inline-code">deploy-pages.yml</code> y publica el sitio.
               </p>
-              <span class="pillar-tag">Entrega continua · En main</span>
+              <span class="pillar-foot">Entrega continua · En main</span>
             </article>
           </div>
         </section>
 
-        <!-- Slide 9: Demostración en directo (Ruleset + CI) -->
+        <!-- Slide 10: Demostración — Ruleset y CI -->
         <section
-          id="s11"
+          id="s10"
           class="slide"
-          data-format="demo"
-          data-title="08 · Demostración: Ruleset y CI"
-          data-notes="El instructor maneja el repositorio y el grupo observa en vivo qué ocurre al intentar saltarse el PR y al enviar un JSON inválido. Primera prueba: el push directo a main es rechazado por el ruleset sin alterar main. Segunda prueba: un PR con profiles/<handle>.json mal formado falla Validate profile; al corregirlo pasa el check, se integra y arranca el despliegue en main."
+          data-act="Acto III · Seguro por diseño"
+          data-title="09 · Demostración: Ruleset y CI"
+          data-notes="El instructor explica en directo cómo el ruleset frena cualquier push directo a main y cómo la acción Validate profile bloquea un JSON roto en el PR antes de permitir el merge y el despliegue CD."
         >
           <div class="slide-header">
-            <span class="kicker">08 · Demostración en directo</span>
+            <span class="kicker">09 · Demostración en directo</span>
             <h2 class="slide-title">El ruleset frena. La CI verifica.</h2>
           </div>
 
           <div class="split-grid">
             <div class="terminal" aria-label="Salida de terminal al intentar push directo a main">
               <div class="terminal-bar">
-                <span>Main Branch Ruleset</span>
-                <span>Protección activa</span>
+                <span>Main Branch Ruleset · Protección activa</span>
               </div>
               <pre><code><span class="term-prompt">$</span> git push origin main
-<span class="term-error">! [remote rejected] main -> main
+<span class="term-error">! [remote rejected] main -&gt; main
   (Changes must be made through a pull request)</span>
 <span class="term-comment"># main intacta · ningún despliegue ejecutado</span></code></pre>
             </div>
@@ -595,22 +658,32 @@
           </div>
         </section>
 
-        <!-- Slide 10: Despliegue CD en directo — Muro de colaboradores -->
+        <!-- Slide 11: Despliegue CD en directo — Muro de colaboradores -->
         <section
-          id="s12"
+          id="s11"
           class="slide"
-          data-title="09 · Despliegue CD: muro en directo"
-          data-notes="Ahora observamos el resultado tangible del despliegue continuo (CD): en cuanto se integra un PR válido en main, GitHub Actions reúne todos los archivos profiles/*.json, reconstruye la página y la publica en GitHub Pages. Pulsa Actualizar para comprobarlo en directo."
+          data-act="Acto III · Seguro por diseño"
+          data-slide-role="wall"
+          data-title="10 · Despliegue CD: muro en directo"
+          data-notes="Resultado tangible del despliegue continuo: al integrarse cada PR válido en main, GitHub Actions recopila profiles/*.json y publica esta página. Usa el buscador para encontrar asistentes o pulsa Actualizar (R)."
         >
           <div class="wall-header">
             <div class="slide-header">
-              <span class="kicker">09 · Despliegue continuo (CD) en directo</span>
+              <span class="kicker">10 · Despliegue continuo (CD) en directo</span>
               <h2 class="slide-title">El muro de colaboradores.</h2>
             </div>
 
             <div class="wall-toolbar">
+              <label for="wall-filter" class="sr-only">Filtrar colaboradores por usuario</label>
+              <input
+                id="wall-filter"
+                class="wall-search"
+                type="search"
+                placeholder="Buscar @usuario..."
+                autocomplete="off"
+              />
               <span id="status" class="wall-status tabular-nums">0 colaboradores</span>
-              <button id="refresh" class="refresh-btn" type="button" aria-label="Actualizar muro de colaboradores">
+              <button id="refresh" class="refresh-btn" type="button" aria-label="Actualizar muro de colaboradores (R)">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
                   <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
                   <path d="M21 3v5h-5" />
@@ -625,96 +698,117 @@
           <div id="wall" class="wall-grid" aria-label="Colaboradores en directo"></div>
         </section>
 
-        <!-- Slide 11: Organización (GitHub Projects) -->
+        <!-- Slide 12: Organización — GitHub Projects -->
         <section
-          id="s13"
+          id="s12"
           class="slide"
-          data-title="10 · Organización: GitHub Projects"
-          data-notes="Ya dominamos el ciclo de un cambio individual. Cuando hay decenas de Issues y PRs en paralelo, GitHub Projects organiza prioridades y estado sin duplicar trabajo: reúne los elementos existentes, permite verlos como tablero, tabla u hoja de ruta y actualiza su estado automáticamente tras cada merge."
+          data-act="Acto IV · Escala y cierre"
+          data-title="11 · Organización: GitHub Projects"
+          data-notes="Cuando el equipo maneja decenas de Issues y PRs en paralelo, GitHub Projects reúne todo en tablero, tabla u hoja de ruta y actualiza el estado automáticamente a Done tras el merge."
         >
           <div class="slide-header">
-            <span class="kicker">10 · Organización · GitHub Projects</span>
+            <span class="kicker">11 · Organización · GitHub Projects</span>
             <h2 class="slide-title">Escala el flujo con GitHub Projects.</h2>
           </div>
 
-          <div class="flow-grid">
-            <article class="flow-step">
-              <span class="step-index tabular-nums">01</span>
-              <h3 class="step-title">Reúne</h3>
-              <p class="step-desc">Conecta Issues y Pull Requests en una sola vista</p>
-            </article>
-            <article class="flow-step">
-              <span class="step-index tabular-nums">02</span>
-              <h3 class="step-title">Visualiza</h3>
-              <p class="step-desc">Alterna entre tablero, tabla u hoja de ruta</p>
-            </article>
-            <article class="flow-step">
-              <span class="step-index tabular-nums">03</span>
-              <h3 class="step-title">Prioriza</h3>
-              <p class="step-desc">Campos de estado, prioridad y responsable</p>
-            </article>
-            <article class="flow-step is-outcome">
-              <span class="step-index tabular-nums">04</span>
-              <h3 class="step-title">Sincroniza</h3>
-              <p class="step-desc">Al cerrarse un PR, la tarjeta avanza sola a Done</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Slide 12: Resumen de puntos clave -->
-        <section
-          id="s14"
-          class="slide"
-          data-title="11 · Resumen de puntos clave"
-          data-notes="Deja esta diapositiva en pantalla durante las preguntas y respuestas. Repasa el camino completo en orden: define el problema en un Issue, experimenta aislado en una rama, propón la solución en un Pull Request, integra con aprobación en main, blinda el repositorio con rulesets y CI/CD, y coordina al equipo con GitHub Projects."
-        >
-          <div class="slide-header">
-            <span class="kicker">11 · Resumen de puntos clave</span>
-            <h2 class="slide-title">Tu flujo completo en GitHub.</h2>
-          </div>
-
-          <div class="summary-layout">
-            <div class="summary-main">
-              <div class="stack-list">
-                <article class="takeaway-row">
-                  <span class="takeaway-num tabular-nums" aria-hidden="true">01</span>
-                  <div>
-                    <strong class="row-title">Define y aísla</strong>
-                    <span class="row-desc">Todo cambio nace en un Issue y se prueba en su propia rama sin tocar <code class="inline-code">main</code>.</span>
-                  </div>
-                </article>
-
-                <article class="takeaway-row">
-                  <span class="takeaway-num tabular-nums" aria-hidden="true">02</span>
-                  <div>
-                    <strong class="row-title">Propón e integra</strong>
-                    <span class="row-desc">El Pull Request abre la revisión por pares; solo tras aprobarse llega mediante merge a producción.</span>
-                  </div>
-                </article>
-
-                <article class="takeaway-row">
-                  <span class="takeaway-num tabular-nums" aria-hidden="true">03</span>
-                  <div>
-                    <strong class="row-title">Seguro por diseño</strong>
-                    <span class="row-desc">Rulesets, verificaciones CI en el PR y despliegue CD en <code class="inline-code">main</code> automatizan la calidad.</span>
-                  </div>
-                </article>
-
-                <article class="takeaway-row">
-                  <span class="takeaway-num tabular-nums" aria-hidden="true">04</span>
-                  <div>
-                    <strong class="row-title">Organiza a escala</strong>
-                    <span class="row-desc">GitHub Projects da visibilidad al equipo sobre Issues, prioridades y entregas en curso.</span>
-                  </div>
-                </article>
+          <div class="projects-board">
+            <div class="projects-col">
+              <div class="projects-col-head">
+                <span>Pendiente</span>
+                <span class="tabular-nums">1</span>
               </div>
+              <article class="project-card">
+                <span class="project-card-title">#45 · Documentar guía de contribución</span>
+                <span class="project-card-meta">Prioridad media · Sin asignar</span>
+              </article>
+            </div>
 
+            <div class="projects-col">
+              <div class="projects-col-head">
+                <span>En revisión</span>
+                <span class="tabular-nums">1</span>
+              </div>
+              <article class="project-card is-tracked">
+                <span class="project-card-title">#42 · Añadir perfil al muro</span>
+                <span class="project-card-meta">@d3bvstack · PR #43 abierto</span>
+              </article>
+            </div>
+
+            <div class="projects-col">
+              <div class="projects-col-head">
+                <span>Completado (Done)</span>
+                <span class="tabular-nums">1</span>
+              </div>
+              <article class="project-card is-done">
+                <span class="project-card-title">#39 · Activar Ruleset en main</span>
+                <span class="project-card-meta">@alicia · Sincronizado tras merge</span>
+              </article>
             </div>
           </div>
 
+          <div class="demo-note-bar">
+            <span>
+              <strong>Vistas conectadas:</strong> alterna entre tablero, tabla u hoja de ruta sin duplicar tareas; al integrarse un PR, la tarjeta avanza sola a <strong>Done</strong>.
+            </span>
+          </div>
+        </section>
+
+        <!-- Slide 13: Resumen y Q&A -->
+        <section
+          id="s13"
+          class="slide"
+          data-act="Acto IV · Escala y cierre"
+          data-title="12 · Resumen y preguntas"
+          data-notes="Deja esta diapositiva proyectada durante el turno de preguntas. Resume los cuatro pilares y anima a quienes faltan a enviar su PR hacia el muro de colaboradores."
+        >
+          <div class="slide-head-row">
+            <div class="slide-header">
+              <span class="kicker">12 · Resumen de puntos clave</span>
+              <h2 class="slide-title">Tu flujo completo en GitHub.</h2>
+            </div>
+
+            <button type="button" class="secondary-cta" data-slide-link="10">
+              Volver al muro en directo
+            </button>
+          </div>
+
+          <div class="stack-list">
+            <article class="takeaway-row">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">01</span>
+              <div>
+                <strong class="row-title">Define y aísla</strong>
+                <span class="row-desc">Todo cambio nace en un Issue (<code class="inline-code">#42</code>) y se prueba en su propia rama sin tocar <code class="inline-code">main</code>.</span>
+              </div>
+            </article>
+
+            <article class="takeaway-row">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">02</span>
+              <div>
+                <strong class="row-title">Propón e integra</strong>
+                <span class="row-desc">El Pull Request abre la revisión por pares; solo tras aprobarse llega mediante merge a producción.</span>
+              </div>
+            </article>
+
+            <article class="takeaway-row">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">03</span>
+              <div>
+                <strong class="row-title">Seguro por diseño</strong>
+                <span class="row-desc">Rulesets, verificaciones CI en el PR y despliegue CD en <code class="inline-code">main</code> automatizan la calidad.</span>
+              </div>
+            </article>
+
+            <article class="takeaway-row is-featured">
+              <span class="takeaway-num tabular-nums" aria-hidden="true">04</span>
+              <div>
+                <strong class="row-title">Organiza a escala</strong>
+                <span class="row-desc">GitHub Projects da visibilidad compartida sobre Issues, prioridades y entregas en curso.</span>
+              </div>
+            </article>
+          </div>
+
           <p class="summary-foot">
-            GITHUB.COM/UNIVERS42/COMMUNITY · CON LA COLABORACIÓN DE
-            <strong id="count" class="tabular-nums">0</strong> PERSONAS EN ESTA SALA
+            <span>github.com/Univers42/community · Preguntas y respuestas</span>
+            <span>Con la colaboración de <strong id="count" class="tabular-nums">0</strong> personas en esta sala</span>
           </p>
         </section>
       </main>
@@ -734,7 +828,7 @@
         </div>
       </aside>
 
-      <!-- Subtle Bottom Presenter Guide Bar -->
+      <!-- Bottom Presenter Dock -->
       <footer class="deck-dock">
         <div class="progress-track" aria-hidden="true">
           <div id="bar" class="progress-fill"></div>
@@ -742,7 +836,9 @@
 
         <div class="dock-inner">
           <div class="dock-status">
-            <span id="num" class="slide-counter tabular-nums">1 / 14</span>
+            <span id="num" class="slide-counter tabular-nums">1 / 13</span>
+            <span aria-hidden="true">·</span>
+            <span id="act-caption" class="slide-act-caption">Acto I · Apertura</span>
           </div>
 
           <div class="dock-controls">
@@ -814,6 +910,7 @@
         <div class="contents-footer">
           <span>← / → Navegar</span>
           <span>N Notas</span>
+          <span>G Índice</span>
           <span>T Tema</span>
           <span>F Pantalla completa</span>
           <span>R Actualizar muro</span>

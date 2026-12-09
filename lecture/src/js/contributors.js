@@ -1,7 +1,7 @@
 /**
  * Live Contributors Wall & Terminal Copy Utility
  * Parses embedded contributor JSON (populated by CI/CD builds),
- * polls for updated deploys, and manages clipboard copy buttons.
+ * filters by handle, polls for updated deploys, and manages clipboard copy buttons.
  */
 
 const POLL_INTERVAL_MS = 20000;
@@ -46,17 +46,15 @@ function computeHandleHue(handle) {
 /**
  * Create a single contributor card DOM element using safe textContent bindings.
  * @param {{ github: string }} profile
- * @param {number} index
  * @returns {HTMLAnchorElement}
  */
-function createContributorCard(profile, index) {
+function createContributorCard(profile) {
   const handle = profile.github;
   const card = document.createElement('a');
   card.className = 'contributor-card';
   card.href = `https://github.com/${encodeURIComponent(handle)}`;
   card.target = '_blank';
   card.rel = 'noopener noreferrer';
-  card.style.animationDelay = `${Math.min(index * 45, 450)}ms`;
 
   const avatar = document.createElement('div');
   avatar.className = 'contributor-avatar';
@@ -81,8 +79,11 @@ function createContributorCard(profile, index) {
   nameEl.className = 'contributor-name';
   nameEl.textContent = `@${handle}`;
 
-  meta.append(nameEl);
+  const subEl = document.createElement('span');
+  subEl.className = 'contributor-sub';
+  subEl.textContent = 'profiles/' + handle + '.json';
 
+  meta.append(nameEl, subEl);
   card.append(avatar, meta);
   return card;
 }
@@ -97,22 +98,34 @@ export function initContributorsWall(getCurrentSlideId) {
   const statusEl = document.getElementById('status');
   const countEl = document.getElementById('count');
   const refreshBtn = document.getElementById('refresh');
+  const filterInput = document.getElementById('wall-filter');
   const profilesScript = document.getElementById('profiles');
+  const wallSlideId = document.querySelector('[data-slide-role="wall"]')?.id || 's11';
 
   let contributors = parseProfiles(profilesScript?.textContent || '[]');
+  let query = '';
 
   function renderWall() {
     if (!wallEl) return;
     wallEl.replaceChildren();
+
+    const filtered = query
+      ? contributors.filter((entry) => entry.github.toLowerCase().includes(query))
+      : contributors;
 
     if (!contributors.length) {
       const empty = document.createElement('div');
       empty.className = 'wall-empty';
       empty.textContent = 'Todavía no hay colaboradores. Integra tu pull request para aparecer aquí.';
       wallEl.append(empty);
+    } else if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'wall-empty';
+      empty.textContent = `Ningún perfil coincide con "@${query}".`;
+      wallEl.append(empty);
     } else {
-      contributors.forEach((profile, index) => {
-        wallEl.append(createContributorCard(profile, index));
+      filtered.forEach((profile) => {
+        wallEl.append(createContributorCard(profile));
       });
     }
 
@@ -150,12 +163,19 @@ export function initContributorsWall(getCurrentSlideId) {
       });
   }
 
+  if (filterInput) {
+    filterInput.addEventListener('input', () => {
+      query = filterInput.value.trim().replace(/^@/, '').toLowerCase();
+      renderWall();
+    });
+  }
+
   if (refreshBtn) {
     refreshBtn.addEventListener('click', refreshWall);
   }
 
   window.setInterval(() => {
-    if (getCurrentSlideId() === 'wallslide' && !document.hidden) {
+    if (getCurrentSlideId() === wallSlideId && !document.hidden) {
       refreshWall();
     }
   }, POLL_INTERVAL_MS);
@@ -171,7 +191,7 @@ export function initContributorsWall(getCurrentSlideId) {
 }
 
 /**
- * Bind clipboard copy handlers for terminal command blocks.
+ * Bind clipboard copy handlers for terminal command blocks and setup steps.
  */
 export function initCopyButtons() {
   const copyButtons = Array.from(document.querySelectorAll('[data-copy]'));

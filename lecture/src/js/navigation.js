@@ -1,7 +1,7 @@
 /**
  * Lecture Navigation, Keyboard Shortcuts, Speaker Notes & Index Drawer
- * Keeps slide state synchronized with URL hash, header navigation,
- * and mobile touch gestures.
+ * Keeps slide state synchronized with URL hash, top-bar Act links,
+ * bottom presenter dock, and mobile touch gestures.
  */
 
 import { toggleTheme } from './theme.js';
@@ -31,6 +31,7 @@ export function initNavigation(options = {}) {
   let currentIndex = 0;
 
   const counterEl = document.getElementById('num');
+  const actCaptionEl = document.getElementById('act-caption');
   const progressBar = document.getElementById('bar');
 
   const prevBtn = document.getElementById('pv');
@@ -49,9 +50,6 @@ export function initNavigation(options = {}) {
   const navLinks = Array.from(document.querySelectorAll('[data-nav-range]'));
   const slideJumpControls = Array.from(document.querySelectorAll('[data-slide-link]'));
 
-  /**
-   * Build the slide index list inside the modal from section metadata.
-   */
   function buildContentsList() {
     if (!contentsList) return;
     contentsList.replaceChildren();
@@ -79,7 +77,7 @@ export function initNavigation(options = {}) {
       const tag = document.createElement('span');
       const isDemo = slide.dataset.format === 'demo';
       tag.className = `contents-tag${isDemo ? ' is-demo' : ''}`;
-      tag.textContent = isDemo ? 'Demostración del instructor' : 'Concepto';
+      tag.textContent = isDemo ? 'Simulador' : 'Concepto';
 
       btn.append(left, tag);
       btn.addEventListener('click', () => {
@@ -92,9 +90,6 @@ export function initNavigation(options = {}) {
     });
   }
 
-  /**
-   * Open or close the speaker notes drawer.
-   */
   function setNotesOpen(open) {
     if (!notesPanel || !notesToggle) return;
     notesPanel.classList.toggle('is-open', open);
@@ -102,9 +97,6 @@ export function initNavigation(options = {}) {
     notesToggle.setAttribute('aria-pressed', String(open));
   }
 
-  /**
-   * Open or close the lecture index modal.
-   */
   function setContentsOpen(open) {
     if (!contentsBackdrop || !contentsToggle) return;
     contentsBackdrop.classList.toggle('is-open', open);
@@ -117,9 +109,6 @@ export function initNavigation(options = {}) {
     }
   }
 
-  /**
-   * Update active header navigation link based on slide range.
-   */
   function syncHeaderNav(index) {
     navLinks.forEach((link) => {
       const range = link.dataset.navRange || '';
@@ -135,9 +124,6 @@ export function initNavigation(options = {}) {
     });
   }
 
-  /**
-   * Update active marker inside the lecture index modal.
-   */
   function syncContentsCurrent(index) {
     if (!contentsList) return;
     const buttons = contentsList.querySelectorAll('.contents-item-btn');
@@ -150,10 +136,6 @@ export function initNavigation(options = {}) {
     });
   }
 
-  /**
-   * Activate a slide by 0-based index and update all UI indicators.
-   * @param {number} targetIndex
-   */
   function showSlide(targetIndex) {
     if (!total) return;
     currentIndex = Math.max(0, Math.min(total - 1, targetIndex));
@@ -172,6 +154,10 @@ export function initNavigation(options = {}) {
       counterEl.textContent = `${currentIndex + 1} / ${total}`;
     }
 
+    if (actCaptionEl) {
+      actCaptionEl.textContent = activeSlide.dataset.act || '';
+    }
+
     if (progressBar) {
       progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
     }
@@ -182,7 +168,6 @@ export function initNavigation(options = {}) {
     syncHeaderNav(currentIndex);
     syncContentsCurrent(currentIndex);
 
-    // Scroll back to top on short viewports when changing slides
     window.scrollTo(0, 0);
 
     try {
@@ -192,7 +177,6 @@ export function initNavigation(options = {}) {
     }
   }
 
-  // Bind control buttons
   if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
 
@@ -223,7 +207,6 @@ export function initNavigation(options = {}) {
     });
   }
 
-  // Bind header links and hero CTA slide jumps
   slideJumpControls.forEach((control) => {
     control.addEventListener('click', (event) => {
       const target = Number.parseInt(control.dataset.slideLink || '', 10);
@@ -234,7 +217,6 @@ export function initNavigation(options = {}) {
     });
   });
 
-  // Keyboard navigation & presenter shortcuts
   window.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
 
@@ -262,7 +244,6 @@ export function initNavigation(options = {}) {
     if (contentsBackdrop?.classList.contains('is-open')) return;
 
     if (key === 'ArrowRight' || key === 'PageDown' || key === ' ') {
-      // Allow Space to activate buttons cleanly when focused on a button
       if (key === ' ' && target instanceof HTMLElement && target.tagName === 'BUTTON') {
         return;
       }
@@ -294,7 +275,6 @@ export function initNavigation(options = {}) {
     }
   });
 
-  // Touch swipe navigation on mobile devices
   let touchStartX = null;
   let touchStartY = null;
 
@@ -315,13 +295,11 @@ export function initNavigation(options = {}) {
     touchStartX = null;
     touchStartY = null;
 
-    // Require clear horizontal intent over vertical scroll
     if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       showSlide(currentIndex + (dx < 0 ? 1 : -1));
     }
   });
 
-  // URL hash deep linking
   window.addEventListener('hashchange', () => {
     const idx = parseSlideHash(window.location.hash, total);
     if (idx !== null && idx !== currentIndex) {

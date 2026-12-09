@@ -45,6 +45,4 @@ fs.cpSync(path.join(rootDir, 'src'), path.join(distDir, 'src'), {
   force: true,
 });
 
-fs.renameSync(path.join(distDir, 'src', 'join'), path.join(distDir, 'join'));
-
 console.log('Static build complete -> dist/');

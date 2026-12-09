@@ -48,7 +48,8 @@ kbd {
 }
 
 button,
-a {
+a,
+input {
   font: inherit;
   color: inherit;
 }
@@ -65,7 +66,7 @@ a {
   text-decoration: none;
 }
 
-:where(button, a, [tabindex]):focus-visible {
+:where(button, a, input, [tabindex]):focus-visible {
   outline: 3px solid var(--signal);
   outline-offset: 2px;
 }
@@ -98,9 +99,9 @@ a {
 .kicker {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: clamp(1rem, 1.45vw, 1.375rem);
+  font-size: clamp(0.875rem, 1.25vw, 1.125rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -108,8 +109,8 @@ a {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(4.5rem, 12.5vw, 10rem);
-  line-height: 0.9;
+  font-size: clamp(4.25rem, 11vw, 8.75rem);
+  line-height: 0.92;
   letter-spacing: -0.045em;
   text-wrap: balance;
   color: var(--ink);
@@ -122,18 +123,18 @@ a {
 .slide-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.375rem, 5.2vw, 4.75rem);
-  line-height: 1.02;
+  font-size: clamp(2.125rem, 4.4vw, 3.875rem);
+  line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--ink);
 }
 
 .lead {
-  max-width: 52ch;
-  font-size: clamp(1.375rem, 2.5vw, 2.125rem);
+  max-width: 58ch;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.4;
   color: var(--ink-secondary);
 }
 
@@ -142,12 +143,12 @@ a {
 }
 
 .inline-code {
-  padding: 0.05em 0.3em;
+  padding: 0.06em 0.32em;
   background: var(--surface-alt);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-subtle);
   color: var(--ink);
   font-size: 0.88em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

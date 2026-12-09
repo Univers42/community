@@ -7,7 +7,7 @@
     "dev": "node scripts/build.mjs && node server.js",
     "start": "node server.js",
     "build": "node scripts/build.mjs",
-    "lint": "for f in server.js membership.js scripts/build.mjs src/js/*.js; do node --check \"$f\" || exit 1; done",
+    "lint": "for f in server.js scripts/build.mjs src/js/*.js; do node --check \"$f\" || exit 1; done",
     "preview": "node server.js",
     "clean": "rm -rf dist"
   },
