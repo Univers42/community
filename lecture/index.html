@@ -83,7 +83,6 @@
           <div class="hero-poster">
             <div class="hero-copy">
               <div class="slide-header">
-                <span class="kicker">Univers42 · Sesión en directo</span>
                 <h1 class="hero-title">Git<span class="accent-dot">Hub</span>.</h1>
                 <p class="lead">
                   Colaborar sin pisarse.<br />
@@ -102,21 +101,12 @@
                   Ir directo al tema
                 </button>
               </div>
-
-              <div class="hero-meta-strip">
-                <span>Repositorio oficial</span>
-                <span aria-hidden="true">·</span>
-                <a href="https://github.com/Univers42/community" target="_blank" rel="noopener noreferrer">github.com/Univers42/community</a>
-                <span aria-hidden="true">·</span>
-                <span>13 diapositivas</span>
-              </div>
             </div>
 
             <aside class="hero-presenters" aria-labelledby="hero-presenters-title">
               <div>
                 <div class="hero-presenters-heading">
                   <h2 id="hero-presenters-title">Presentan</h2>
-                  <span>Univers42</span>
                 </div>
                 <div class="hero-contributors">
                   <a class="hero-contributor" href="https://github.com/SMOSTAFAH1" target="_blank" rel="noopener noreferrer">
@@ -150,7 +140,6 @@
           data-notes="Da dos minutos al público para verificar Git en su máquina, crear cuenta en GitHub y pedir acceso en GitHub Discussions o escaneando el código QR."
         >
           <div class="slide-header">
-            <span class="kicker">01 · Requisitos previos</span>
             <h2 class="slide-title">Prepara tu entorno en 3 pasos.</h2>
           </div>
 
@@ -183,7 +172,6 @@
 
             <figure class="join-qr">
               <img src="src/assets/community-qr.png" alt="Código QR para solicitar una invitación a la comunidad Univers42" width="220" height="220" referrerpolicy="no-referrer" />
-              <figcaption>Escanea para solicitar una invitación</figcaption>
             </figure>
           </div>
         </section>
@@ -197,7 +185,6 @@
           data-notes="Git es local y distribuido por naturaleza. Sin un espacio compartido, si Alicia y David editan la línea 12 a las 15:00 en sus copias locales, ambos cambios chocan. Pregunta al grupo cómo acuerdan cuál es el correcto sin pisarse y espera 7 segundos."
         >
           <div class="slide-header">
-            <span class="kicker">02 · El problema que presenta Git</span>
             <h2 class="slide-title">Git guarda tu historial. ¿Y el de tu <span class="highlight">equipo</span>?</h2>
           </div>
 
@@ -205,7 +192,6 @@
             <article class="conflict-pane">
               <div class="conflict-card-head">
                 <span class="conflict-author">Alicia</span>
-                <span class="conflict-file">copia-local · 15:00</span>
               </div>
               <pre class="conflict-code"><code><span class="code-line-num">12</span><span class="code-line-diff">timeout = 30</span></code></pre>
             </article>
@@ -218,7 +204,6 @@
             <article class="conflict-pane">
               <div class="conflict-card-head">
                 <span class="conflict-author">David</span>
-                <span class="conflict-file">copia-local · 15:00</span>
               </div>
               <pre class="conflict-code"><code><span class="code-line-num">12</span><span class="code-line-diff">timeout = 90</span></code></pre>
             </article>
@@ -234,7 +219,6 @@
           data-notes="Marca la frontera conceptual con claridad: Git es tu cuaderno privado de versiones en local; GitHub es la editorial compartida con identidad, revisión por pares, permisos y reglas automáticas."
         >
           <div class="slide-header">
-            <span class="kicker">03 · La diferencia clave</span>
             <h2 class="slide-title">Git no es GitHub.</h2>
           </div>
 
@@ -248,7 +232,6 @@
                     <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
                   </svg>
                 </div>
-                <span class="compare-role">Herramienta · Local</span>
               </div>
               <h3 class="compare-title">Git</h3>
               <p class="compare-subtitle">Tu cuaderno de notas privado</p>
@@ -274,7 +257,6 @@
                     <polygon points="12 2 20 7 4 7" />
                   </svg>
                 </div>
-                <span class="compare-role">Plataforma · Compartida</span>
               </div>
               <h3 class="compare-title">GitHub</h3>
               <p class="compare-subtitle">La editorial con revisión por pares</p>
@@ -299,7 +281,6 @@
           data-notes="Antes de abrir el editor, el equipo acuerda qué va a construir. Señala las tres piezas en el Issue #42: identificador único que conecta todo el flujo, problema concreto y criterios verificables."
         >
           <div class="slide-header">
-            <span class="kicker">04 · Issues · El punto de partida</span>
             <h2 class="slide-title">Primero define el problema.</h2>
           </div>
 
@@ -334,7 +315,6 @@
               <div>
                 <div class="issue-card-head">
                   <span>Issue #42 · Enlace permanente</span>
-                  <span class="status-tag is-valid">✓ Abierto</span>
                 </div>
                 <h3 class="issue-title">Añadir perfil al muro de colaboradores</h3>
               </div>
@@ -344,14 +324,6 @@
                 <li>[ ] Comprobar que la cuenta existe en GitHub durante el PR</li>
                 <li>[ ] Aparecer en el muro tras el merge</li>
               </ul>
-
-              <div class="issue-meta">
-                <span>Autor: @alicia</span>
-                <span>·</span>
-                <span>Etiqueta: feature</span>
-                <span>·</span>
-                <span>Asignado: @d3bvstack</span>
-              </div>
             </article>
           </div>
         </section>
@@ -367,7 +339,6 @@
         >
           <div class="slide-head-row">
             <div class="slide-header">
-              <span class="kicker">05 · Ramas (Branches)</span>
               <h2 class="slide-title">Crea una rama aislada desde el Issue.</h2>
             </div>
 
@@ -411,7 +382,6 @@
                 <polygon points="234,198 246,198 240,209" fill="var(--ink)" />
                 <rect x="306" y="20" width="348" height="42" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="2" />
                 <text x="52" y="50" fill="var(--signal)" font-family="var(--font-mono)" font-weight="700" font-size="18">ISSUE #42</text>
-                <text x="52" y="74" fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="700" font-size="14">ORIGEN DE LA RAMA</text>
                 <text x="322" y="47" fill="var(--ink)" font-family="var(--font-mono)" font-weight="700" font-size="18">RAMA: 42-PERFIL-D3BVSTACK</text>
               </g>
 
@@ -421,7 +391,6 @@
                   <rect x="376" y="100" width="32" height="32" />
                   <rect x="520" y="100" width="32" height="32" />
                 </g>
-                <text x="376" y="164" fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="700" font-size="15">EXPERIMENTOS AISLADOS</text>
               </g>
 
               <!-- Step 4: PR Proposal back to main -->
@@ -450,7 +419,6 @@
                 <line x1="744" y1="150" x2="712" y2="150" stroke="var(--signal)" stroke-width="2" />
                 <rect x="702" y="146" width="8" height="8" fill="var(--signal)" />
                 <text x="760" y="146" fill="var(--signal)" font-family="var(--font-mono)" font-weight="700" font-size="18">PULL REQUEST</text>
-                <text x="760" y="170" fill="var(--ink)" font-family="var(--font-mono)" font-weight="700" font-size="14">PROPONE MERGE</text>
               </g>
             </svg>
           </div>
@@ -459,7 +427,6 @@
             <span id="branch-caption">
               <strong>Paso 1 · Base segura:</strong> <code class="inline-code">main</code> contiene la versión estable en producción.
             </span>
-            <span id="branch-badge" class="status-tag is-valid">✓ main protegida</span>
           </div>
         </section>
 
@@ -472,7 +439,6 @@
           data-notes="Cuando el experimento funciona en la rama, el Pull Request abre la revisión por pares: enlaza Closes #42, muestra el diff línea a línea, permite comentarios y se actualiza con cada nuevo commit."
         >
           <div class="slide-header">
-            <span class="kicker">06 · Pull Request (PR)</span>
             <h2 class="slide-title">Propón la solución para revisarla.</h2>
           </div>
 
@@ -481,9 +447,7 @@
               <div class="pr-panel-head">
                 <div>
                   <div class="pr-title-text">PR #43 · Añadir perfil @d3bvstack</div>
-                  <div class="pr-submeta">42-perfil-d3bvstack → main · Closes #42</div>
                 </div>
-                <span class="status-tag is-valid">✓ Listo para revisar</span>
               </div>
 
               <pre class="diff-block"><code><span class="diff-line">+++ b/profiles/d3bvstack.json</span>
@@ -491,7 +455,6 @@
 
               <div class="pr-review-thread">
                 <div class="pr-comment">
-                  <div class="pr-comment-author">@alicia · Revisora</div>
                   <div>
                     CI comprobará que la cuenta indicada por el nombre del archivo exista en GitHub. Cada commit actualiza este diff.
                   </div>
@@ -534,7 +497,6 @@
           data-notes="Aquí ocurre la entrega real: solo tras la revisión aprobada y los checks en verde, la rama se fusiona en main, el Issue #42 se cierra automáticamente y la rama temporal se limpia."
         >
           <div class="slide-header">
-            <span class="kicker">07 · Integración en producción</span>
             <h2 class="slide-title">Aprobación y merge a producción.</h2>
           </div>
 
@@ -571,7 +533,6 @@
           data-notes="Pregunta al grupo: ¿qué pasa si alguien intenta saltarse la revisión o propone una cuenta de GitHub inexistente? El ruleset bloquea los atajos y CI verifica durante el PR que exista la cuenta indicada por el nombre del archivo."
         >
           <div class="slide-header">
-            <span class="kicker">08 · Automatización · Seguro por diseño</span>
             <h2 class="slide-title">Reglas automáticas, no buena memoria.</h2>
           </div>
 
@@ -582,7 +543,6 @@
               <p class="step-desc">
                 Prohíbe el push directo a <code class="inline-code">main</code> y exige Pull Request más aprobaciones obligatorias.
               </p>
-              <span class="pillar-foot">Preventivo · Regla de rama</span>
             </article>
 
             <article class="flow-step">
@@ -591,7 +551,6 @@
               <p class="step-desc">
                 En cada PR, <code class="inline-code">validate-profile.yml</code> comprueba que el usuario del nombre del archivo exista en GitHub.
               </p>
-              <span class="pillar-foot">Integración continua · En el PR</span>
             </article>
 
             <article class="flow-step is-outcome">
@@ -600,7 +559,6 @@
               <p class="step-desc">
                 Cada merge a <code class="inline-code">main</code> dispara <code class="inline-code">deploy-pages.yml</code> y publica el sitio.
               </p>
-              <span class="pillar-foot">Entrega continua · En main</span>
             </article>
           </div>
         </section>
@@ -614,15 +572,11 @@
           data-notes="El instructor explica en directo cómo el ruleset frena cualquier push directo a main y cómo la acción Validate profile comprueba durante el PR que el usuario indicado en el nombre del archivo exista en GitHub antes del merge y el despliegue CD."
         >
           <div class="slide-header">
-            <span class="kicker">09 · Demostración en directo</span>
             <h2 class="slide-title">El ruleset frena. La CI verifica.</h2>
           </div>
 
           <div class="split-grid">
             <div class="terminal" aria-label="Salida de terminal al intentar push directo a main">
-              <div class="terminal-bar">
-                <span>Main Branch Ruleset · Protección activa</span>
-              </div>
               <pre><code><span class="term-prompt">$</span> git push origin main
 <span class="term-error">! [remote rejected] main -&gt; main
   (Changes must be made through a pull request)</span>
@@ -666,7 +620,6 @@
         >
           <div class="wall-header">
             <div class="slide-header">
-              <span class="kicker">10 · Despliegue continuo (CD) en directo</span>
               <h2 class="slide-title">El muro de colaboradores.</h2>
             </div>
 
@@ -704,7 +657,6 @@
           data-notes="Cuando el equipo maneja decenas de Issues y PRs en paralelo, GitHub Projects reúne todo en tablero, tabla u hoja de ruta y actualiza el estado automáticamente a Done tras el merge."
         >
           <div class="slide-header">
-            <span class="kicker">11 · Organización · GitHub Projects</span>
             <h2 class="slide-title">Escala el flujo con GitHub Projects.</h2>
           </div>
 
@@ -716,7 +668,6 @@
               </div>
               <article class="project-card">
                 <span class="project-card-title">#45 · Documentar guía de contribución</span>
-                <span class="project-card-meta">Prioridad media · Sin asignar</span>
               </article>
             </div>
 
@@ -727,7 +678,6 @@
               </div>
               <article class="project-card is-tracked">
                 <span class="project-card-title">#42 · Añadir perfil al muro</span>
-                <span class="project-card-meta">@d3bvstack · PR #43 abierto</span>
               </article>
             </div>
 
@@ -738,7 +688,6 @@
               </div>
               <article class="project-card is-done">
                 <span class="project-card-title">#39 · Activar Ruleset en main</span>
-                <span class="project-card-meta">@alicia · Sincronizado tras merge</span>
               </article>
             </div>
           </div>
@@ -760,7 +709,6 @@
         >
           <div class="slide-head-row">
             <div class="slide-header">
-              <span class="kicker">12 · Resumen de puntos clave</span>
               <h2 class="slide-title">Tu flujo completo en GitHub.</h2>
             </div>
 
@@ -802,11 +750,6 @@
               </div>
             </article>
           </div>
-
-          <p class="summary-foot">
-            <span>github.com/Univers42/community · Preguntas y respuestas</span>
-            <span>Con la colaboración de <strong id="count" class="tabular-nums">0</strong> personas en esta sala</span>
-          </p>
         </section>
       </main>
 

@@ -79,11 +79,7 @@ function createContributorCard(profile) {
   nameEl.className = 'contributor-name';
   nameEl.textContent = `@${handle}`;
 
-  const subEl = document.createElement('span');
-  subEl.className = 'contributor-sub';
-  subEl.textContent = 'profiles/' + handle + '.json';
-
-  meta.append(nameEl, subEl);
+  meta.append(nameEl);
   card.append(avatar, meta);
   return card;
 }
@@ -96,7 +92,6 @@ function createContributorCard(profile) {
 export function initContributorsWall(getCurrentSlideId) {
   const wallEl = document.getElementById('wall');
   const statusEl = document.getElementById('status');
-  const countEl = document.getElementById('count');
   const refreshBtn = document.getElementById('refresh');
   const filterInput = document.getElementById('wall-filter');
   const profilesScript = document.getElementById('profiles');
@@ -127,10 +122,6 @@ export function initContributorsWall(getCurrentSlideId) {
       filtered.forEach((profile) => {
         wallEl.append(createContributorCard(profile));
       });
-    }
-
-    if (countEl) {
-      countEl.textContent = String(contributors.length);
     }
   }
 

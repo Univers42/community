@@ -74,39 +74,6 @@
   color: var(--ink);
 }
 
-.status-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--rule-subtle);
-  background: var(--surface-alt);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.status-tag.is-valid {
-  background: var(--sandbox-bg);
-  color: var(--sandbox-ink);
-  border-color: var(--sandbox-border);
-}
-
-.status-tag.is-error {
-  background: var(--signal-soft);
-  color: var(--signal);
-  border-color: var(--signal);
-}
-
-.status-tag.is-warn {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  border-color: var(--warn-border);
-}
-
 /* --------------------------------------------------------------------------
    Slide 01: Portada (Hero Poster)
    -------------------------------------------------------------------------- */
@@ -192,29 +159,6 @@
   background: var(--surface-alt);
 }
 
-.hero-meta-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--rule-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-}
-
-.hero-meta-strip a {
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.hero-meta-strip a:hover {
-  color: var(--signal);
-}
-
 .hero-presenters {
   display: flex;
   flex-direction: column;
@@ -227,7 +171,6 @@
 .hero-presenters-heading {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   gap: 16px;
   padding-bottom: 16px;
 }
@@ -237,12 +180,6 @@
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-}
-
-.hero-presenters-heading > span {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
 }
 
 .hero-contributors {
@@ -441,14 +378,6 @@
   object-fit: contain;
 }
 
-.join-qr figcaption {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-align: center;
-  color: var(--ink-secondary);
-}
-
 .join-progress-meta {
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -483,12 +412,6 @@
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 2.2vw, 1.875rem);
   font-weight: 800;
-}
-
-.conflict-file {
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  color: var(--ink-muted);
 }
 
 .conflict-code {
@@ -599,18 +522,6 @@
   border-color: color-mix(in srgb, var(--ink-on-inverted) 30%, transparent);
   background: transparent;
   color: var(--ink-on-inverted);
-}
-
-.compare-role {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-.compare-card.is-emphasized .compare-role {
-  color: var(--ink-on-inverted);
-  opacity: 0.78;
 }
 
 .compare-title {
@@ -816,17 +727,6 @@
   color: var(--ink);
 }
 
-.issue-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-}
-
 /* --------------------------------------------------------------------------
    Slide 06: Interactive Branch Graph Stepper
    -------------------------------------------------------------------------- */
@@ -887,12 +787,6 @@
   font-weight: 800;
 }
 
-.pr-submeta {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-}
-
 .diff-block {
   padding: 18px 20px;
   background: var(--terminal-bg);
@@ -932,14 +826,6 @@
   background: var(--surface-alt);
   font-size: 0.9375rem;
   line-height: 1.45;
-}
-
-.pr-comment-author {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 4px;
 }
 
 .pr-action-row {
@@ -1029,22 +915,6 @@
   border-left: 1px solid var(--rule);
 }
 
-.pillar-foot {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-.flow-step.is-outcome .pillar-foot {
-  border-top-color: color-mix(in srgb, var(--ink-on-inverted) 24%, transparent);
-  color: var(--ink-on-inverted);
-  opacity: 0.85;
-}
-
 /* --------------------------------------------------------------------------
    Slide 10: Interactive Terminal & CI/CD Sandbox
    -------------------------------------------------------------------------- */
@@ -1061,20 +931,6 @@
   background: var(--terminal-bg);
   border: 1px solid var(--rule);
   color: var(--terminal-ink);
-}
-
-.terminal-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 18px;
-  background: var(--terminal-bar);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--terminal-muted);
 }
 
 .copy-btn {
@@ -1256,14 +1112,6 @@ a.contributor-card:hover .contributor-name {
   white-space: nowrap;
 }
 
-.contributor-sub {
-  display: block;
-  margin-top: 2px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-}
-
 .wall-empty {
   grid-column: 1 / -1;
   padding: 44px 24px;
@@ -1331,12 +1179,6 @@ a.contributor-card:hover .contributor-name {
   font-size: 1.0625rem;
   font-weight: 800;
   line-height: 1.25;
-}
-
-.project-card-meta {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
 }
 
 .projects-table {
@@ -1480,21 +1322,6 @@ a.contributor-card:hover .contributor-name {
 .takeaway-row.is-featured .row-desc {
   color: var(--ink-on-inverted);
   opacity: 0.9;
-}
-
-.summary-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  color: var(--ink-muted);
-}
-
-.summary-foot strong {
-  color: var(--ink);
 }
 
 /* --------------------------------------------------------------------------

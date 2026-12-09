@@ -95,17 +95,6 @@ a {
   vertical-align: -0.15em;
 }
 
-/* Classroom & Auditorium Projection Typographic Hierarchy */
-.kicker {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: clamp(0.875rem, 1.25vw, 1.125rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
 .hero-title {
   font-family: var(--font-display);
   font-weight: 900;

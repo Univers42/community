@@ -41,7 +41,6 @@
 
   /* Terminal Surface */
   --terminal-bg: #141413;
-  --terminal-bar: #1e1e1c;
   --terminal-ink: #f3f2ee;
   --terminal-muted: #9e9d95;
   --terminal-prompt: #86efac;
@@ -98,7 +97,6 @@
 
   /* Terminal Surface */
   --terminal-bg: #0a0a09;
-  --terminal-bar: #151513;
   --terminal-ink: #f0efe9;
   --terminal-muted: #8c8b82;
   --terminal-prompt: #6ee7b7;
