@@ -110,9 +110,8 @@
 }
 
 .hero-presenters {
-  padding: clamp(20px, 3vw, 32px);
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  min-width: 0;
+  padding: 0;
 }
 
 .hero-presenters-heading {
@@ -120,8 +119,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--rule-subtle);
+  padding-bottom: 18px;
 }
 
 .hero-presenters-heading h2 {
@@ -142,30 +140,27 @@
 
 .hero-contributors {
   display: grid;
-  gap: 10px;
-  padding-top: 14px;
+  border-top: 1px solid var(--rule-subtle);
 }
 
 .hero-contributor {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
-  padding: 10px;
-  border: 1px solid var(--rule-subtle);
-  background: var(--bg);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-subtle);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: clamp(0.875rem, 1.2vw, 1rem);
   text-decoration: none;
-  transition: border-color var(--duration-snap) linear, background-color var(--duration-snap) linear;
+  transition: color var(--duration-snap) linear;
 }
 
 .hero-contributor:hover,
 .hero-contributor:focus-visible {
-  border-color: var(--signal);
-  background: var(--signal-soft);
+  color: var(--signal);
 }
 
 .hero-contributor-handle {
@@ -188,7 +183,6 @@
 .hero-contributor img {
   width: 52px;
   height: 52px;
-  border: 1px solid var(--rule-subtle);
   border-radius: 50%;
   object-fit: cover;
 }
