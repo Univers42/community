@@ -25,4 +25,4 @@ Run `npm run lint` to check JavaScript syntax, then run `npm run build`. Smoke-t
 
 Use short, action-oriented commit subjects. Recent examples include `feat: link collaborator wall cards to GitHub profiles`, `chore: clean up first slide`, and `ci: add manual trigger to deployment workflow`. Include a summary and verification steps in each pull request, plus screenshots for visual changes.
 
-For profile pull requests, CI requires exactly one changed file. Add or update `profiles/<handle>.json` with only a `github` field. Its value must be a valid GitHub handle and match the filename stem exactly.
+For profile pull requests, add exactly one `profiles/<handle>.json` file. CI verifies during the pull request that the GitHub user named by the filename exists; this check does not inspect the JSON contents. The site build still requires valid JSON.

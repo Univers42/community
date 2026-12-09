@@ -340,8 +340,8 @@
               </div>
 
               <ul class="issue-checklist">
-                <li>[ ] Crear <code class="inline-code">profiles/&lt;usuario&gt;.json</code> válido</li>
-                <li>[ ] Validar formato con la acción de CI</li>
+                <li>[ ] Añadir <code class="inline-code">profiles/&lt;usuario&gt;.json</code></li>
+                <li>[ ] Comprobar que la cuenta existe en GitHub durante el PR</li>
                 <li>[ ] Aparecer en el muro tras el merge</li>
               </ul>
 
@@ -493,7 +493,7 @@
                 <div class="pr-comment">
                   <div class="pr-comment-author">@alicia · Revisora</div>
                   <div>
-                    Formato correcto y enlazado al Issue <code class="inline-code">#42</code>. Cada nuevo commit en la rama actualiza este diff.
+                    CI comprobará que la cuenta indicada por el nombre del archivo exista en GitHub. Cada commit actualiza este diff.
                   </div>
                 </div>
               </div>
@@ -568,7 +568,7 @@
           class="slide"
           data-act="Acto III · Seguro por diseño"
           data-title="08 · Automatización: seguro por diseño"
-          data-notes="Pregunta al grupo: ¿qué pasa si alguien olvida pedir revisión o sube un JSON roto? El repositorio no depende de la memoria: rulesets bloquean atajos, CI verifica cada PR y CD despliega solo lo válido."
+          data-notes="Pregunta al grupo: ¿qué pasa si alguien intenta saltarse la revisión o propone una cuenta de GitHub inexistente? El ruleset bloquea los atajos y CI verifica durante el PR que exista la cuenta indicada por el nombre del archivo."
         >
           <div class="slide-header">
             <span class="kicker">08 · Automatización · Seguro por diseño</span>
@@ -589,7 +589,7 @@
               <span class="step-index tabular-nums">02</span>
               <h3 class="step-title">Verificaciones CI</h3>
               <p class="step-desc">
-                Cada PR ejecuta <code class="inline-code">validate-profile.yml</code> para validar formato y reglas antes del merge.
+                En cada PR, <code class="inline-code">validate-profile.yml</code> comprueba que el usuario del nombre del archivo exista en GitHub.
               </p>
               <span class="pillar-foot">Integración continua · En el PR</span>
             </article>
@@ -611,7 +611,7 @@
           class="slide"
           data-act="Acto III · Seguro por diseño"
           data-title="09 · Demostración: Ruleset y CI"
-          data-notes="El instructor explica en directo cómo el ruleset frena cualquier push directo a main y cómo la acción Validate profile bloquea un JSON roto en el PR antes de permitir el merge y el despliegue CD."
+          data-notes="El instructor explica en directo cómo el ruleset frena cualquier push directo a main y cómo la acción Validate profile comprueba durante el PR que el usuario indicado en el nombre del archivo exista en GitHub antes del merge y el despliegue CD."
         >
           <div class="slide-header">
             <span class="kicker">09 · Demostración en directo</span>
@@ -633,15 +633,15 @@
               <article class="takeaway-row">
                 <span class="takeaway-num tabular-nums" aria-hidden="true">✕</span>
                 <div>
-                  <strong class="row-title">CI falla en el PR</strong>
-                  <span class="row-desc"><code class="inline-code">{"github":"d3bvstack",}</code> bloquea el botón de merge.</span>
+                  <strong class="row-title">CI falla si no existe</strong>
+                  <span class="row-desc"><code class="inline-code">profiles/usuario.json</code>: usuario no encontrado en GitHub.</span>
                 </div>
               </article>
               <article class="takeaway-row">
                 <span class="takeaway-num tabular-nums" aria-hidden="true">✓</span>
                 <div>
-                  <strong class="row-title">CI pasa al corregir</strong>
-                  <span class="row-desc"><code class="inline-code">{"github":"d3bvstack"}</code> habilita aprobación y merge.</span>
+                  <strong class="row-title">CI pasa si existe</strong>
+                  <span class="row-desc"><code class="inline-code">profiles/d3bvstack.json</code>: usuario encontrado en GitHub.</span>
                 </div>
               </article>
               <article class="takeaway-row is-featured">
