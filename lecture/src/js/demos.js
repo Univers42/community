@@ -14,6 +14,7 @@ function initBranchStepper() {
   const layers = Array.from(document.querySelectorAll('[data-branch-layer]'));
   const caption = document.getElementById('branch-caption');
   if (!buttons.length || !layers.length) return;
+  let activeIndex = 0;
 
   const copy = {
     1: {
@@ -49,12 +50,31 @@ function initBranchStepper() {
     }
   }
 
+  function activateButton(button, focus = false) {
+    activeIndex = buttons.indexOf(button);
+    setPressed(buttons, button);
+    applyStep(Number.parseInt(button.dataset.branchStep || '1', 10));
+    if (focus) button.focus();
+  }
+
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const step = Number.parseInt(btn.dataset.branchStep || '1', 10);
-      setPressed(buttons, btn);
-      applyStep(step);
+      activateButton(btn);
     });
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!buttons[0].closest('.slide')?.classList.contains('is-active')) return;
+    if (document.querySelector('.contents-backdrop.is-open')) return;
+
+    const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    const nextIndex = activeIndex + direction;
+    if (!direction || nextIndex < 0 || nextIndex >= buttons.length) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    activateButton(buttons[nextIndex], true);
   });
 
   applyStep(1);
