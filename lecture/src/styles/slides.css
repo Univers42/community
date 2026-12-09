@@ -295,7 +295,7 @@
 .hero-contributors {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-left: 1px solid var(--rule-subtle);
 }
 
@@ -344,6 +344,108 @@
 .hero-contributor:hover .hero-contributor-arrow {
   color: var(--signal);
   transform: translate(2px, -2px);
+}
+
+.hero-contributor.is-guest .hero-contributor-handle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.guest-chip {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--signal);
+  background: var(--signal-soft);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   Slide 20: Despedida (mascota saludando + invitado)
+   -------------------------------------------------------------------------- */
+.bye-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.bye-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(20px, 3.2vh, 32px);
+}
+
+.guest-card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 560px);
+  padding: 16px 20px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.guest-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--rule-subtle);
+  background: var(--surface-alt);
+}
+
+.guest-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.guest-card-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.guest-card-role {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.guest-card:hover .hero-contributor-arrow {
+  color: var(--signal);
+  transform: translate(2px, -2px);
+}
+
+/* White in both themes so the black mascot stays readable. */
+.bye-mascot {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--rule);
+  border-bottom: 3px solid var(--signal);
+  background: #ffffff;
+}
+
+.bye-mascot img {
+  width: min(100%, 340px);
+  height: auto;
 }
 
 .hero-agenda-foot {
@@ -1447,6 +1549,7 @@ a.contributor-card:hover .contributor-name {
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .hero-poster,
+  .bye-poster,
   .join-poster,
   .issue-grid,
   .pr-layout,
