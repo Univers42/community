@@ -57,10 +57,56 @@
 
       <!-- Responsive Slide Stage -->
       <main class="stage-main" id="stage">
-        <!-- Slide 1: Presentación -->
+        <!-- Slide 1: Comunidad -->
         <section
           id="s1"
           class="slide is-active"
+          data-title="Requisitos para la presentación"
+          data-notes="Antes de empezar, pide al público que prepare los requisitos para seguir la presentación y realizar la práctica: abrir el repositorio de la comunidad, tener una cuenta de GitHub y solicitar una invitación desde el formulario indicado."
+        >
+          <div class="join-poster">
+            <div class="join-copy">
+              <div class="slide-header">
+                <span class="kicker">Antes de empezar</span>
+                <h2 class="slide-title">Prepara tu acceso a <span class="highlight">Univers42</span>.</h2>
+              </div>
+
+              <ol class="join-steps">
+                <li>
+                  <span class="join-step-number tabular-nums" aria-hidden="true">01</span>
+                  <div>
+                    <strong>Abre el repositorio</strong>
+                    <a href="https://github.com/Univers42/community">github.com/Univers42/community</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="join-step-number tabular-nums" aria-hidden="true">02</span>
+                  <div>
+                    <strong>Crea una cuenta de GitHub</strong>
+                    <a href="https://github.com/signup">github.com/signup</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="join-step-number tabular-nums" aria-hidden="true">03</span>
+                  <div>
+                    <strong>Solicita una invitación a la comunidad</strong>
+                    <a href="https://univers42.github.io/community/join/">univers42.github.io/community/join</a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <figure class="join-qr">
+              <img src="src/assets/community-qr.png" alt="Código QR para solicitar una invitación a la comunidad Univers42" width="264" height="264" />
+              <figcaption>Escanea para solicitar una invitación</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Slide 2: Presentación -->
+        <section
+          id="s2"
+          class="slide"
           data-title="GitHub: La editorial con revisión por pares"
           data-notes="Sin bromas al inicio. Espera a que haya silencio. Presenta el recorrido de hoy: partiremos del límite que tiene Git al trabajar en equipo y descubriremos progresivamente cómo GitHub lo resuelve con Issues, ramas aisladas, pull requests, integración controlada, automatización segura por diseño y organización con Projects."
         >
@@ -75,7 +121,7 @@
               </div>
 
               <div class="hero-actions">
-                <button type="button" class="primary-cta" data-slide-link="1">
+                <button type="button" class="primary-cta" data-slide-link="2">
                   <span>Empezar</span>
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
                     <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
@@ -117,7 +163,7 @@
 
         <!-- Slide 2: Problema que presenta Git -->
         <section
-          id="s2"
+          id="s3"
           class="slide"
           data-title="01 · El problema que presenta Git"
           data-notes="Primera idea: Git guarda el historial completo en tu propio equipo, pero es distribuido y local por naturaleza. Sin un espacio compartido, si Alicia y David editan la línea 12 a las 3:00 p. m. en sus copias locales, dos cambios simultáneos chocan. Pregunta: ¿cómo acuerdan cuál es el código correcto sin pisarse? Espera 7 segundos completos y escucha una o dos respuestas."
@@ -155,7 +201,7 @@
 
         <!-- Slide 3: Git vs. GitHub -->
         <section
-          id="s3"
+          id="s4"
           class="slide"
           data-title="02 · Git vs. GitHub"
           data-notes="Marca la diferencia. Git es el cuaderno de papel en tu mesa: privado, local, permite viajar en el tiempo entre versiones. GitHub es la editorial con revisión por pares: aporta un punto común en la nube, identidad, conversación, permisos y verificación automática antes de publicar. GitHub no es Google Drive."
@@ -213,7 +259,7 @@
 
         <!-- Slide 4: Issues — Concepto -->
         <section
-          id="s4"
+          id="s5"
           class="slide"
           data-title="03 · Issues: definir el problema"
           data-notes="Antes de abrir el editor, el equipo acuerda qué problema va a resolver. Un Issue fija qué falta o falla, permite debatir el alcance antes de picar código y asigna un número único (#42) que servirá como hilo conductor hasta producción."
@@ -244,7 +290,7 @@
 
         <!-- Slide 5: Issues — Anatomía visual -->
         <section
-          id="s4b"
+          id="s6"
           class="slide"
           data-title="03 · Ejemplo de Issue (#42)"
           data-notes="Señala cada parte en pantalla: el número #42 y el estado Abierto arriba; el título breve y los criterios verificables ([ ]) como lista de comprobación; y abajo los metadatos de autoría, etiqueta y responsable. Explica que el identificador #42 conectará directamente con la rama y el pull request."
@@ -278,7 +324,7 @@
 
         <!-- Slide 5: Branches (Crear rama a partir del issue) -->
         <section
-          id="s5"
+          id="s7"
           class="slide"
           data-title="04 · Ramas: experimentar aislado"
           data-notes="Con el Issue #42 definido, creamos una rama dedicada directamente desde él (por ejemplo, 42-perfil-d3bvstack) para experimentar sin tocar main. Remarca la regla de oro: main es la estantería pública y nunca experimentamos sobre ella. La rama aísla tus pruebas; si algo sale mal, se descarta sin afectar a nadie."
@@ -379,7 +425,7 @@
 
         <!-- Slide 6: Pull Request (Propuesta de solución) -->
         <section
-          id="s6"
+          id="s8"
           class="slide"
           data-title="05 · Pull Request: propuesta de solución"
           data-notes="Cuando el experimento funciona en la rama, llega el Pull Request: comparas tu rama contra main, enlazas Closes #42 y abres la revisión por pares. Muestra exactamente qué líneas cambian (el diff), permite comentarios en línea y actualiza la propuesta automáticamente con cada nuevo commit."
@@ -415,7 +461,7 @@
 
         <!-- Slide 7: Integración en producción (Aprobación y merge) -->
         <section
-          id="s7"
+          id="s9"
           class="slide"
           data-title="06 · Integración en producción"
           data-notes="Aquí ocurre la entrega real del cambio: solo tras la aprobación del equipo, el cambio pasa de la rama temporal a main. Una persona revisora valida la propuesta, quien mantiene el repositorio ejecuta el merge, el Issue #42 se cierra automáticamente y la rama temporal se limpia sin dejar basura."
@@ -451,7 +497,7 @@
 
         <!-- Slide 8: Automatización (Seguro por Diseño) -->
         <section
-          id="s8"
+          id="s10"
           class="slide"
           data-title="07 · Automatización: seguro por diseño"
           data-notes="Pregunta al grupo: ¿qué pasa si alguien olvida pedir revisión, hace push directo a main o sube un JSON roto? El repositorio protege main por diseño: bloquea atajos, verifica cada PR y despliega solo lo válido. Primero, un ruleset en main impide saltarse el PR. Segundo, Actions ejecuta verificaciones CI en cada PR. Tercero, tras el merge a main, CD compila y despliega automáticamente."
@@ -493,7 +539,7 @@
 
         <!-- Slide 9: Demostración en directo (Ruleset + CI) -->
         <section
-          id="s9"
+          id="s11"
           class="slide"
           data-format="demo"
           data-title="08 · Demostración: Ruleset y CI"
@@ -544,7 +590,7 @@
 
         <!-- Slide 10: Despliegue CD en directo — Muro de colaboradores -->
         <section
-          id="wallslide"
+          id="s12"
           class="slide"
           data-title="09 · Despliegue CD: muro en directo"
           data-notes="Ahora observamos el resultado tangible del despliegue continuo (CD): en cuanto se integra un PR válido en main, GitHub Actions reúne todos los archivos profiles/*.json, reconstruye la página y la publica en GitHub Pages. Pulsa Actualizar para comprobarlo en directo."
@@ -574,7 +620,7 @@
 
         <!-- Slide 11: Organización (GitHub Projects) -->
         <section
-          id="s11"
+          id="s13"
           class="slide"
           data-title="10 · Organización: GitHub Projects"
           data-notes="Ya dominamos el ciclo de un cambio individual. Cuando hay decenas de Issues y PRs en paralelo, GitHub Projects organiza prioridades y estado sin duplicar trabajo: reúne los elementos existentes, permite verlos como tablero, tabla u hoja de ruta y actualiza su estado automáticamente tras cada merge."
@@ -610,7 +656,7 @@
 
         <!-- Slide 12: Resumen de puntos clave -->
         <section
-          id="s12"
+          id="s14"
           class="slide"
           data-title="11 · Resumen de puntos clave"
           data-notes="Deja esta diapositiva en pantalla durante las preguntas y respuestas. Repasa el camino completo en orden: define el problema en un Issue, experimenta aislado en una rama, propón la solución en un Pull Request, integra con aprobación en main, blinda el repositorio con rulesets y CI/CD, y coordina al equipo con GitHub Projects."
@@ -656,13 +702,7 @@
                 </article>
               </div>
 
-              <p><a href="join/">Request an invitation to Univers42</a></p>
             </div>
-
-            <figure class="summary-qr">
-              <img src="src/assets/community-qr.png" alt="Código QR compartido para la presentación" width="198" height="197" />
-              <figcaption>Escanea el código</figcaption>
-            </figure>
           </div>
 
           <p class="summary-foot">
@@ -695,7 +735,7 @@
 
         <div class="dock-inner">
           <div class="dock-status">
-            <span id="num" class="slide-counter tabular-nums">1 / 13</span>
+            <span id="num" class="slide-counter tabular-nums">1 / 14</span>
           </div>
 
           <div class="dock-controls">
