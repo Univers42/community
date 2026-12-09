@@ -1,7 +1,9 @@
-# IDEAS
+# Charla sobre GitHub
 
-## Join Univers42
+Material y presentación para aprender a usar GitHub y colaborar en proyectos.
 
-[Request an invitation on GitHub Discussions](https://github.com/orgs/Univers42/discussions/3). Reply “I’d like to join Univers42” from your GitHub account. A community owner will review your request.
+## Únete a Univers42
 
-[GitHub lecture project](./lecture/) · [Open the presentation](https://univers42.github.io/community/)
+Solicita acceso para trabajar en los repositorios de la organización respondiendo en este hilo:
+
+🌌 [Únete a Univers42](https://github.com/orgs/Univers42/discussions/3)

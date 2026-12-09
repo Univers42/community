@@ -719,30 +719,48 @@
             <h2 class="slide-title">Reglas automáticas, no buena memoria.</h2>
           </div>
 
-          <div class="pillars-grid">
-            <article class="flow-step">
-              <span class="step-index tabular-nums">01</span>
-              <h3 class="step-title">Main Ruleset</h3>
-              <p class="step-desc">
-                Prohíbe el push directo a <code class="inline-code">main</code> y exige Pull Request más aprobaciones obligatorias.
-              </p>
-            </article>
+          <div class="automation-layout">
+            <ol class="automation-list" aria-label="Etapas de automatización">
+              <li class="automation-list-item">
+                <span class="automation-number tabular-nums" aria-hidden="true">01</span>
+                <h3>Main Ruleset</h3>
+              </li>
+              <li class="automation-list-item">
+                <span class="automation-number tabular-nums" aria-hidden="true">02</span>
+                <h3>Verificaciones CI</h3>
+              </li>
+              <li class="automation-list-item">
+                <span class="automation-number tabular-nums" aria-hidden="true">03</span>
+                <h3>Despliegue CD</h3>
+              </li>
+            </ol>
 
-            <article class="flow-step">
-              <span class="step-index tabular-nums">02</span>
-              <h3 class="step-title">Verificaciones CI</h3>
-              <p class="step-desc">
-                En cada PR, <code class="inline-code">validate-profile.yml</code> comprueba que el usuario del nombre del archivo exista en GitHub.
-              </p>
-            </article>
-
-            <article class="flow-step is-outcome">
-              <span class="step-index tabular-nums">03</span>
-              <h3 class="step-title">Despliegue CD</h3>
-              <p class="step-desc">
-                Cada merge a <code class="inline-code">main</code> dispara <code class="inline-code">deploy-pages.yml</code> y publica el sitio.
-              </p>
-            </article>
+            <div class="automation-diagram" role="group" aria-label="Representación del flujo automático desde un Pull Request hasta la publicación">
+              <article class="automation-stage">
+                <span class="automation-callout tabular-nums" aria-hidden="true">01</span>
+                <div class="automation-node">
+                  <span class="automation-node-label">PROTECCIÓN</span>
+                  <h3>Pull Request</h3>
+                  <p>Aprobaciones obligatorias antes de integrar en main.</p>
+                </div>
+              </article>
+              <article class="automation-stage">
+                <span class="automation-callout tabular-nums" aria-hidden="true">02</span>
+                <div class="automation-node">
+                  <span class="automation-node-label">CI · VALIDATE-PROFILE</span>
+                  <h3>Checks del PR</h3>
+                  <p>Comprueba que la cuenta de GitHub exista.</p>
+                </div>
+              </article>
+              <article class="automation-stage">
+                <span class="automation-callout tabular-nums" aria-hidden="true">03</span>
+                <div class="automation-node">
+                  <span class="automation-node-label">MERGE · MAIN</span>
+                  <h3>GitHub Pages</h3>
+                  <p>CD publica el sitio después del merge.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
