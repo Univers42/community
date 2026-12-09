@@ -567,6 +567,67 @@
   color: #65645d;
 }
 
+.next-steps {
+  display: grid;
+  width: min(100%, 600px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.next-steps li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+}
+
+.next-steps li + li {
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.next-step-num {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.next-step-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.next-step-body strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.next-step-body a,
+.next-step-body code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.next-step-body a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.next-step-body a:hover {
+  color: var(--signal);
+}
+
 /* White in both themes so the black mascot stays readable. */
 .bye-mascot {
   display: grid;
