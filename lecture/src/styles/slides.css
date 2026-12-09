@@ -432,6 +432,141 @@
   transform: translate(2px, -2px);
 }
 
+/* --------------------------------------------------------------------------
+   Slide 19: Conecta con nosotros (equipo + QR)
+   -------------------------------------------------------------------------- */
+.connect-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.connect-people {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.connect-person {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+}
+
+.connect-person + .connect-person {
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.connect-person img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--rule-subtle);
+  background: var(--surface-alt);
+}
+
+.connect-person-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.connect-person-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.connect-person-handle {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.connect-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.connect-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--duration-snap) var(--ease-architectural);
+}
+
+.connect-link:hover {
+  background: var(--surface-alt);
+}
+
+.connect-link.is-linkedin {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.connect-link.is-linkedin:hover {
+  background: var(--signal-hover);
+}
+
+.connect-qrs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* QR tiles stay white with dark ink in both themes so cameras can read them. */
+.connect-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-bottom: 3px solid var(--signal);
+  background: #ffffff;
+  color: #141413;
+  text-align: center;
+}
+
+.connect-qr img {
+  width: min(100%, 240px);
+  height: auto;
+}
+
+.connect-qr-label {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.connect-qr-caption {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #65645d;
+}
+
 /* White in both themes so the black mascot stays readable. */
 .bye-mascot {
   display: grid;
@@ -1550,6 +1685,7 @@ a.contributor-card:hover .contributor-name {
 @media (max-width: 960px) {
   .hero-poster,
   .bye-poster,
+  .connect-grid,
   .join-poster,
   .issue-grid,
   .pr-layout,
