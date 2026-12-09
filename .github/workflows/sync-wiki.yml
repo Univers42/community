@@ -20,12 +20,17 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      # Always publish the current main, even if runs start out of order
+      # or the workflow is run by hand from another branch.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Push wiki/ to the repository wiki
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          SRC_SHA=$(git rev-parse --short HEAD)
           git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-repo
           rsync -a --delete --exclude '.git' --exclude 'README.md' wiki/ wiki-repo/
           cd wiki-repo
@@ -36,5 +41,5 @@ jobs:
             echo "Wiki already up to date."
             exit 0
           fi
-          git commit -m "docs(wiki): sync from ${GITHUB_SHA::7}"
+          git commit -m "docs(wiki): sync from ${SRC_SHA}"
           git push origin HEAD
