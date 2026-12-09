@@ -168,6 +168,10 @@ export function initNavigation(options = {}) {
     syncHeaderNav(currentIndex);
     syncContentsCurrent(currentIndex);
 
+    document.dispatchEvent(
+      new CustomEvent('slidechange', { detail: { index: currentIndex, slide: activeSlide } }),
+    );
+
     window.scrollTo(0, 0);
 
     try {

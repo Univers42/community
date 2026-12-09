@@ -80,6 +80,39 @@ function initBranchStepper() {
   applyStep(1);
 }
 
+/**
+ * Lazy-load embedded iframes (live board, video) when their slide opens.
+ * Frames marked data-embed-unload are cleared on leave so a video stops playing.
+ */
+function initEmbeds() {
+  const frames = Array.from(document.querySelectorAll('iframe[data-embed-src]'));
+
+  frames.forEach((frame) => {
+    const container = frame.closest('.embed-frame');
+    container?.classList.toggle('is-empty', !frame.dataset.embedSrc);
+  });
+
+  document.addEventListener('slidechange', (event) => {
+    const activeSlide = event.detail?.slide;
+
+    frames.forEach((frame) => {
+      const src = frame.dataset.embedSrc;
+      if (!src) return;
+
+      const isActive = frame.closest('.slide') === activeSlide;
+      const isLoaded = frame.getAttribute('src') === src;
+
+      if (isActive && !isLoaded) {
+        frame.setAttribute('src', src);
+      } else if (!isActive && isLoaded && frame.hasAttribute('data-embed-unload')) {
+        // Navigating to about:blank (rather than dropping src) actually stops playback.
+        frame.setAttribute('src', 'about:blank');
+      }
+    });
+  });
+}
+
 export function initInteractiveDemos() {
   initBranchStepper();
+  initEmbeds();
 }

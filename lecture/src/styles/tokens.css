@@ -39,6 +39,15 @@
   --warn-bg: #fdf6e9;
   --warn-border: #deb87a;
 
+  /* Board Tags (interview prompts ↔ Hydrawn kanban colors; green = answered) */
+  --tag-what-ink: #1d4ed8;
+  --tag-what-bg: #eef3fe;
+  --tag-what-border: #9db5f2;
+  --tag-pro-ink: #6d28d9;
+  --tag-pro-bg: #f4effd;
+  --tag-pro-border: #c4aef2;
+  --tag-problem-border: #f0a58f;
+
   /* Terminal Surface */
   --terminal-bg: #141413;
   --terminal-ink: #f3f2ee;
@@ -94,6 +103,15 @@
   --warn-ink: #fbbf24;
   --warn-bg: rgba(245, 158, 11, 0.12);
   --warn-border: rgba(251, 191, 36, 0.35);
+
+  /* Board Tags */
+  --tag-what-ink: #93b4fd;
+  --tag-what-bg: rgba(59, 130, 246, 0.14);
+  --tag-what-border: rgba(147, 180, 253, 0.35);
+  --tag-pro-ink: #c4b5fd;
+  --tag-pro-bg: rgba(139, 92, 246, 0.14);
+  --tag-pro-border: rgba(196, 181, 253, 0.35);
+  --tag-problem-border: rgba(240, 90, 50, 0.4);
 
   /* Terminal Surface */
   --terminal-bg: #0a0a09;
