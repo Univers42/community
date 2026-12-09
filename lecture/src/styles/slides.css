@@ -1016,123 +1016,21 @@
 }
 
 /* --------------------------------------------------------------------------
-   Slide 09: Automation stages with workflow callouts
+   Slide 09: 3-Column Pillars Grid (Seguro por diseño)
    -------------------------------------------------------------------------- */
-.automation-layout {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.8fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-}
-
-.automation-list {
-  display: grid;
-  border-top: 1px solid var(--rule);
-}
-
-.automation-list-item {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  min-height: 88px;
-  border-bottom: 1px solid var(--rule-subtle);
-}
-
-.automation-number,
-.automation-callout {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--signal);
-  border-radius: 50%;
-  color: var(--signal);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.automation-list-item h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.automation-diagram {
+.pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  padding: 28px 20px;
   border: 1px solid var(--rule);
   background: var(--surface);
 }
 
-.automation-stage {
-  position: relative;
-  padding-top: 44px;
+.pillars-grid .flow-step + .flow-step {
+  border-left: 1px solid var(--rule-subtle);
 }
 
-.automation-stage:not(:last-child)::after {
-  position: absolute;
-  top: 50%;
-  right: -21px;
-  color: var(--signal);
-  content: "→";
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  font-weight: 700;
-  transform: translateY(-50%);
-}
-
-.automation-callout {
-  position: absolute;
-  top: 0;
-  left: 16px;
-  background: var(--surface);
-}
-
-.automation-callout::after {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  height: 13px;
-  border-left: 1px solid var(--signal);
-  content: "";
-}
-
-.automation-node {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 168px;
-  padding: 18px;
-  border: 1px solid var(--rule-subtle);
-  border-top: 3px solid var(--signal);
-}
-
-.automation-node-label {
-  margin-bottom: 12px;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.automation-node h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.automation-node p {
-  margin-top: 10px;
-  color: var(--ink-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.4;
+.pillars-grid .flow-step.is-outcome {
+  border-left: 1px solid var(--rule);
 }
 
 /* --------------------------------------------------------------------------
@@ -1556,10 +1454,6 @@ a.contributor-card:hover .contributor-name {
     grid-template-columns: 1fr;
   }
 
-  .automation-layout {
-    grid-template-columns: 1fr;
-  }
-
   .join-qr {
     flex-direction: row;
     justify-content: flex-start;
@@ -1630,58 +1524,9 @@ a.contributor-card:hover .contributor-name {
 @media (max-width: 720px) {
   .conflict-grid,
   .compare-grid,
-  .flow-grid {
+  .flow-grid,
+  .pillars-grid {
     grid-template-columns: 1fr;
-  }
-
-  .automation-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .automation-list-item {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 8px;
-    padding: 12px 0;
-  }
-
-  .automation-diagram {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding: 16px;
-  }
-
-  .automation-stage {
-    padding: 0 0 24px 44px;
-  }
-
-  .automation-stage:not(:last-child)::after {
-    top: auto;
-    right: auto;
-    bottom: 1px;
-    left: 28px;
-    content: "↓";
-    transform: none;
-  }
-
-  .automation-callout {
-    top: 18px;
-    left: 0;
-  }
-
-  .automation-callout::after {
-    top: 50%;
-    left: 100%;
-    width: 12px;
-    height: 0;
-    border-top: 1px solid var(--signal);
-    border-left: 0;
-  }
-
-  .automation-node {
-    min-height: 0;
-    padding: 16px;
   }
 
   .conflict-divider {
@@ -1693,7 +1538,8 @@ a.contributor-card:hover .contributor-name {
   }
 
   .compare-card + .compare-card,
-  .flow-step + .flow-step {
+  .flow-step + .flow-step,
+  .pillars-grid .flow-step + .flow-step {
     border-left: 0;
     border-top: 1px solid var(--rule-subtle);
   }
