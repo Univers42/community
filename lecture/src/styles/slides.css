@@ -21,14 +21,20 @@
 .join-poster {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(190px, 260px);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-areas:
+    "heading ."
+    "steps qr";
+  align-items: start;
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: clamp(20px, 3vh, 32px);
 }
 
 .join-copy {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(20px, 3vh, 32px);
+  display: contents;
+}
+
+.join-copy .slide-header {
+  grid-area: heading;
 }
 
 .join-copy .slide-title {
@@ -36,6 +42,7 @@
 }
 
 .join-steps {
+  grid-area: steps;
   display: grid;
   margin: 0;
   padding: 0;
@@ -98,6 +105,8 @@
 }
 
 .join-qr {
+  grid-area: qr;
+  align-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1073,6 +1082,10 @@ a.contributor-card:focus-visible .contributor-name {
 @media (max-width: 960px) {
   .join-poster {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "heading"
+      "steps"
+      "qr";
   }
 
   .join-qr {
