@@ -4,6 +4,7 @@
  * embeds profiles/*.json if present.
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,12 +38,46 @@ if (fs.existsSync(profilesDir) && fs.statSync(profilesDir).isDirectory()) {
   );
 }
 
-fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
-
 // Copy modular native CSS & JS into dist/src/
 fs.cpSync(path.join(rootDir, 'src'), path.join(distDir, 'src'), {
   recursive: true,
   force: true,
+});
+
+// Cache busting: GitHub Pages lets browsers keep CSS, JS and assets for ten
+// minutes, so a fresh deploy looked stale. Stamp every local reference with a
+// hash of the source tree so a normal reload always picks up the new files.
+const listFiles = (dir) =>
+  fs
+    .readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? listFiles(full) : [full];
+    });
+
+const hash = crypto.createHash('sha256');
+listFiles(path.join(rootDir, 'src')).forEach((file) => {
+  hash.update(path.relative(rootDir, file));
+  hash.update(fs.readFileSync(file));
+});
+const version = hash.digest('hex').slice(0, 10);
+
+html = html.replace(/\b(src|href|poster)="(src\/[^"?#]+)"/g, `$1="$2?v=${version}"`);
+fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
+
+listFiles(path.join(distDir, 'src')).forEach((file) => {
+  const isCss = file.endsWith('.css');
+  if (!isCss && !file.endsWith('.js')) return;
+
+  const source = fs.readFileSync(file, 'utf8');
+  const stamped = isCss
+    ? source
+        .replace(/@import\s+"(\.\/[^"?]+)"/g, `@import "$1?v=${version}"`)
+        .replace(/url\('(\.\.\/assets\/[^'?]+)'\)/g, `url('$1?v=${version}')`)
+    : source.replace(/(from\s+')(\.\/[^'?]+\.js)'/g, `$1$2?v=${version}'`);
+
+  if (stamped !== source) fs.writeFileSync(file, stamped, 'utf8');
 });
 
 console.log('Static build complete -> dist/');
