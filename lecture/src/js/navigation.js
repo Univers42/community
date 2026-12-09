@@ -150,12 +150,12 @@ export function initNavigation(options = {}) {
     walker.style.setProperty('--walker-progress', String((currentIndex + 1) / total));
     if (isFirstRender) return;
 
-    // Walk facing the direction of travel, then stop and face forward on arrival.
+    // Walk facing the direction of travel and keep that orientation once stopped.
     walker.classList.toggle('is-backwards', goesBack);
     walker.classList.add('is-walking');
     window.clearTimeout(walkerTimer);
     walkerTimer = window.setTimeout(() => {
-      walker.classList.remove('is-walking', 'is-backwards');
+      walker.classList.remove('is-walking');
     }, 1000);
   }
 
