@@ -79,9 +79,8 @@
    -------------------------------------------------------------------------- */
 .hero-poster {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
-  align-items: stretch;
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.4vh, 24px);
 }
 
 .hero-copy {
@@ -94,6 +93,46 @@
 
 .hero-copy .slide-header {
   gap: 16px;
+}
+
+/* Cover artwork: the copy sits on a night photograph, so this panel pins
+   the dark-theme tokens regardless of the active theme. */
+.hero-art {
+  --ink: #f0efe9;
+  --ink-secondary: #dddcd4;
+  --rule: #f0efe9;
+  --signal: #ff6a3d;
+  --surface: rgba(16, 16, 15, 0.55);
+  --surface-alt: rgba(240, 239, 233, 0.16);
+  --surface-inverted: #f0efe9;
+  --ink-on-inverted: #10100f;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(360px, 54dvh, 560px);
+  padding: clamp(24px, 4vw, 56px);
+  border: 1px solid var(--rule-subtle);
+  background: #0b0d17;
+  color: var(--ink);
+}
+
+.hero-art::before,
+.hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* The photograph fills the right side so the globe sits clear of the title. */
+.hero-art::before {
+  left: 34%;
+  background: url('../assets/community-globe.webp') 50% 46% / cover no-repeat;
+}
+
+.hero-art::after {
+  background: linear-gradient(90deg, #0b0d17 34%, rgba(11, 13, 23, 0.82) 46%, rgba(11, 13, 23, 0) 64%);
 }
 
 .hero-actions {
@@ -160,19 +199,21 @@
 }
 
 .hero-presenters {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 28px;
+  padding: 14px 28px;
   border: 1px solid var(--rule);
   background: var(--surface);
+}
+
+.hero-presenters > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
 }
 
 .hero-presenters-heading {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  padding-bottom: 16px;
 }
 
 .hero-presenters-heading h2 {
@@ -183,8 +224,10 @@
 }
 
 .hero-contributors {
+  flex: 1;
   display: grid;
-  border-top: 1px solid var(--rule-subtle);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-left: 1px solid var(--rule-subtle);
 }
 
 .hero-contributor {
@@ -193,13 +236,17 @@
   align-items: center;
   gap: 16px;
   min-width: 0;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule-subtle);
+  padding: 4px 20px;
+  border-right: 1px solid var(--rule-subtle);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.9375rem;
   font-weight: 600;
   transition: color var(--duration-snap) var(--ease-architectural);
+}
+
+.hero-contributor:last-child {
+  border-right: 0;
 }
 
 .hero-contributor:hover {
@@ -1343,6 +1390,32 @@ a.contributor-card:hover .contributor-name {
     justify-content: flex-start;
   }
 
+  .hero-art::before {
+    left: 0;
+  }
+
+  .hero-art::after {
+    background: linear-gradient(90deg, rgba(11, 13, 23, 0.92) 0%, rgba(11, 13, 23, 0.6) 60%, rgba(11, 13, 23, 0.3) 100%);
+  }
+
+  .hero-presenters > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-contributors {
+    grid-template-columns: 1fr;
+    border-left: 0;
+    border-top: 1px solid var(--rule-subtle);
+  }
+
+  .hero-contributor {
+    padding: 10px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-subtle);
+  }
+
   .join-qr img {
     width: 120px;
   }
@@ -1573,7 +1646,8 @@ a.contributor-card:hover .contributor-name {
   background: var(--surface);
 }
 
-.embed-frame iframe {
+.embed-frame iframe,
+.embed-frame video {
   position: absolute;
   inset: 0;
   width: 100%;

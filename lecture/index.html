@@ -38,6 +38,7 @@
       rel="stylesheet"
     />
 
+    <link rel="icon" type="image/png" href="src/assets/favicon.png" />
     <link rel="stylesheet" href="src/styles/main.css" />
   </head>
   <body>
@@ -82,7 +83,7 @@
           data-notes="Espera a que la sala esté en silencio. Presenta la tesis central: GitHub convierte el código local en un proceso editorial verificable con Issues, ramas aisladas, pull requests, automatización CI/CD y organización con Projects."
         >
           <div class="hero-poster">
-            <div class="hero-copy">
+            <div class="hero-copy hero-art">
               <div class="slide-header">
                 <h1 class="hero-title">Git<span class="accent-dot">Hub</span>.</h1>
                 <p class="lead">
@@ -272,15 +273,15 @@
           </div>
 
           <div class="embed-frame is-video">
-            <!-- Pega aquí la URL de inserción del vídeo, p. ej. https://www.youtube-nocookie.com/embed/<id> -->
-            <iframe
-              data-embed-src=""
-              data-embed-unload
-              title="Vídeo: la mentalidad GitHub"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowfullscreen
-            ></iframe>
-            <p class="embed-placeholder">Vídeo pendiente</p>
+            <video
+              data-embed-video
+              src="src/assets/github-mindset.mp4"
+              poster="src/assets/github-mindset-poster.jpg"
+              preload="metadata"
+              controls
+              playsinline
+              aria-label="Vídeo: la mentalidad GitHub"
+            ></video>
           </div>
         </section>
 
@@ -987,6 +988,10 @@
       <footer class="deck-dock">
         <div class="progress-track" aria-hidden="true">
           <div id="bar" class="progress-fill"></div>
+          <div id="walker" class="deck-walker">
+            <img class="walker-still" src="src/assets/octocat-still.webp" alt="" width="44" height="44" />
+            <img class="walker-walk" src="src/assets/octocat-walk.webp" alt="" width="44" height="44" />
+          </div>
         </div>
 
         <div class="dock-inner">

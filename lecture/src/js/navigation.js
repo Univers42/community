@@ -33,6 +33,9 @@ export function initNavigation(options = {}) {
   const counterEl = document.getElementById('num');
   const actCaptionEl = document.getElementById('act-caption');
   const progressBar = document.getElementById('bar');
+  const walker = document.getElementById('walker');
+  let walkerTimer = 0;
+  let walkerIndex = null;
 
   const prevBtn = document.getElementById('pv');
   const nextBtn = document.getElementById('nx');
@@ -136,6 +139,25 @@ export function initNavigation(options = {}) {
     });
   }
 
+  /** Walk the mascot along the progress line to the current slide. */
+  function moveWalker() {
+    if (!walker || walkerIndex === currentIndex) return;
+
+    const isFirstRender = walkerIndex === null;
+    const goesBack = !isFirstRender && currentIndex < walkerIndex;
+    walkerIndex = currentIndex;
+
+    walker.style.setProperty('--walker-progress', String((currentIndex + 1) / total));
+    if (isFirstRender) return;
+
+    walker.classList.toggle('is-backwards', goesBack);
+    walker.classList.add('is-walking');
+    window.clearTimeout(walkerTimer);
+    walkerTimer = window.setTimeout(() => {
+      walker.classList.remove('is-walking', 'is-backwards');
+    }, 1000);
+  }
+
   function showSlide(targetIndex) {
     if (!total) return;
     currentIndex = Math.max(0, Math.min(total - 1, targetIndex));
@@ -161,6 +183,8 @@ export function initNavigation(options = {}) {
     if (progressBar) {
       progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
     }
+
+    moveWalker();
 
     if (prevBtn) prevBtn.disabled = currentIndex === 0;
     if (nextBtn) nextBtn.disabled = currentIndex === total - 1;

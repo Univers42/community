@@ -134,7 +134,7 @@
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 24px 32px 68px;
+  padding: 24px 32px calc(var(--dock-height) + var(--walker-size) + 4px);
 }
 
 .slide {
@@ -143,7 +143,7 @@
   justify-content: center;
   flex: 1;
   gap: 24px;
-  min-height: calc(100dvh - var(--header-height) - var(--dock-height) - 92px);
+  min-height: calc(100dvh - var(--header-height) - var(--dock-height) - var(--walker-size) - 72px);
 }
 
 .slide.is-active {
@@ -189,7 +189,61 @@
   height: 100%;
   width: 8%;
   background: var(--signal);
-  transition: width 180ms var(--ease-architectural);
+  transition: width var(--walker-duration) var(--walker-ease);
+}
+
+/* Mascot that walks the progress line: it leads the fill and only moves
+   its legs while the deck is changing slide. */
+.deck-walker {
+  --walker-progress: 0;
+  position: absolute;
+  bottom: 100%;
+  left: max(0px, calc(var(--walker-progress) * 100% - var(--walker-size)));
+  width: var(--walker-size);
+  height: var(--walker-size);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-bottom-color: var(--signal);
+  background: #0c0c14;
+  pointer-events: none;
+  transition:
+    left var(--walker-duration) var(--walker-ease),
+    opacity var(--duration-snap) var(--ease-architectural);
+}
+
+.deck-walker img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deck-walker .walker-walk {
+  visibility: hidden;
+}
+
+.deck-walker.is-walking .walker-walk {
+  visibility: visible;
+}
+
+.deck-walker.is-backwards img {
+  transform: scaleX(-1);
+}
+
+.notes-panel.is-open ~ .deck-dock .deck-walker {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-walker,
+  .progress-fill {
+    transition: none;
+  }
+
+  .deck-walker.is-walking .walker-walk {
+    visibility: hidden;
+  }
 }
 
 .dock-inner {
@@ -478,7 +532,7 @@
   }
 
   .stage-main {
-    padding: 20px 16px 72px;
+    padding: 20px 16px calc(var(--dock-height) + var(--walker-size) + 8px);
   }
 
   .slide {

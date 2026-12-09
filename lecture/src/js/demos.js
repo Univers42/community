@@ -92,8 +92,17 @@ function initEmbeds() {
     container?.classList.toggle('is-empty', !frame.dataset.embedSrc);
   });
 
+  const videos = Array.from(document.querySelectorAll('video[data-embed-video]'));
+
   document.addEventListener('slidechange', (event) => {
     const activeSlide = event.detail?.slide;
+
+    // Local videos stop and rewind when their slide is left.
+    videos.forEach((video) => {
+      if (video.closest('.slide') === activeSlide) return;
+      video.pause();
+      if (video.currentTime > 0) video.currentTime = 0;
+    });
 
     frames.forEach((frame) => {
       const src = frame.dataset.embedSrc;
