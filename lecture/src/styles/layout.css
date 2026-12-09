@@ -192,8 +192,9 @@
   transition: width var(--walker-duration) var(--walker-ease);
 }
 
-/* Mascot that walks the progress line, leading the fill. The tile stays
-   white in both themes so the black cat is always readable. */
+/* Mascot that walks the progress line, leading the fill. It stands still
+   on a slide and only walks while the deck moves to another one. The tile
+   stays white in both themes so the black cat is always readable. */
 .deck-walker {
   --walker-progress: 0;
   position: absolute;
@@ -219,8 +220,13 @@
   object-fit: cover;
 }
 
-.deck-walker .walker-still {
+.deck-walker .walker-walk,
+.deck-walker.is-walking .walker-still {
   visibility: hidden;
+}
+
+.deck-walker.is-walking .walker-walk {
+  visibility: visible;
 }
 
 .deck-walker.is-backwards img {
@@ -237,11 +243,11 @@
     transition: none;
   }
 
-  .deck-walker .walker-walk {
+  .deck-walker.is-walking .walker-walk {
     visibility: hidden;
   }
 
-  .deck-walker .walker-still {
+  .deck-walker.is-walking .walker-still {
     visibility: visible;
   }
 }
