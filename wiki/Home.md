@@ -8,7 +8,7 @@ Cheat sheets and resources so students can start with Git and GitHub on their ow
 | [Learning GitHub](Learning-GitHub) | Where to start, in order |
 | [Gitflow](Gitflow) | The original Gitflow diagram and command cheat sheet |
 | [Git](Git) | Official cheat sheet (also in Spanish) and how to undo mistakes |
-| [GitHub URL tricks](GitHub-URL-Tricks) | Domain swaps (deepwiki, gitingest…), URL suffixes, search filters |
+| [GitHub URL tricks](GitHub-URL-Tricks) | Domain swaps (deepwiki, gitingest…), URL patterns for code, history, PRs and the API, search filters, shortcuts, and recipes to use them |
 | [Other resources](Other-Resources) | Student Pack, SSH, commit messages, Markdown |
 
 > This wiki is generated from the [`wiki/`](https://github.com/Univers42/community/tree/main/wiki) folder of the repo. To change a page, open a pull request there; edits made directly in the wiki are overwritten on the next sync.

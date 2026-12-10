@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository layout
 
-The repo root holds only a README, the GitHub Actions config (`.github/`), and `lecture/`, a static, Spanish-language slide deck that teaches the Git/GitHub workflow. It deploys to GitHub Pages at https://univers42.github.io/community/. `lecture/AGENTS.md` has the project's style and PR guidelines. Its key points are repeated below.
+The repo root holds a README, the GitHub Actions config (`.github/`), `wiki/` (Markdown source of the GitHub wiki, in English; `sync-wiki.yml` publishes it on every push to `main`, see `wiki/README.md`), and `lecture/`, a static, Spanish-language slide deck that teaches the Git/GitHub workflow. It deploys to GitHub Pages at https://univers42.github.io/community/. `lecture/AGENTS.md` has the project's style and PR guidelines. Its key points are repeated below.
 
 ## Commands
 
