@@ -51,9 +51,9 @@
           <nav class="header-nav" aria-label="Actos de la presentación">
             <a href="#s1" class="header-nav-link" data-slide-link="0" data-nav-range="0-1">01 · Inicio</a>
             <a href="#s3" class="header-nav-link" data-slide-link="2" data-nav-range="2-5">02 · Diálogo</a>
-            <a href="#s7" class="header-nav-link" data-slide-link="6" data-nav-range="6-11">03 · Flujo</a>
-            <a href="#s13" class="header-nav-link" data-slide-link="12" data-nav-range="12-14">04 · CI/CD</a>
-            <a href="#s16" class="header-nav-link" data-slide-link="15" data-nav-range="15-19">05 · Cierre</a>
+            <a href="#s7" class="header-nav-link" data-slide-link="6" data-nav-range="6-12">03 · Flujo</a>
+            <a href="#s14" class="header-nav-link" data-slide-link="13" data-nav-range="13-15">04 · CI/CD</a>
+            <a href="#s17" class="header-nav-link" data-slide-link="16" data-nav-range="16-20">05 · Cierre</a>
           </nav>
 
           <button id="th" class="header-action" type="button" aria-label="Cambiar al tema oscuro">
@@ -433,12 +433,123 @@
           </div>
         </section>
 
-        <!-- Slide 09: Issues — Anatomía (#42) -->
+        <!-- Slide 09: Antes de tocar nada — Mapa de decisiones -->
         <section
           id="s9"
           class="slide"
           data-act="Acto III · Flujo editorial"
-          data-title="08 · Issues: definir el problema (#42)"
+          data-title="08 · Antes de tocar nada: lee el contexto"
+          data-notes="GitHub no tiene un único camino. Recorre el mapa de izquierda a derecha. 01: al entrar en cualquier repo, lee antes de actuar: README, CONTRIBUTING, Discussions e Issues y PRs abiertos; así sabes las reglas y no repites trabajo que ya está en marcha o ya fue rechazado. 02: ¿qué quieres hacer? Una duda o una idea va a Discussions, un fallo va a un Issue; ninguno necesita código. 03: si vas a cambiar código, depende de quién es el repo: en tu repo en solitario puedes hacer push directo a main; en tu equipo u organización creas una rama; en un proyecto ajeno haces fork y rama. Los dos últimos caminos convergen en el Pull Request, con revisión y CI. Ese es el camino que recorremos en las siguientes diapositivas con el Issue #42."
+        >
+          <div class="slide-header">
+            <h2 class="slide-title">Antes de tocar nada, <span class="highlight">lee el contexto</span>.</h2>
+          </div>
+
+          <figure class="journey-panel">
+            <div class="journey-scroll">
+            <svg
+              class="journey-svg"
+              viewBox="0 0 1282 458"
+              role="img"
+              aria-label="Mapa de decisiones al entrar en un repositorio. Primero lee el contexto: README, CONTRIBUTING, Discussions e Issues y Pull Requests abiertos. Después decide qué quieres hacer: una duda o idea va a Discussions; un fallo va a un Issue, que más tarde abre una rama; para cambiar código depende de quién es el repositorio: si es tuyo en solitario, push directo a main; si es de tu equipo, una rama; si es de otros, fork y rama. Rama y fork convergen en un Pull Request con revisión y CI que termina en merge a main."
+            >
+              <!-- Conectores -->
+              <g class="je">
+              <path d="M156 250H190" />
+              <path d="M436 250H470" />
+              <path d="M672 250H700" />
+              <path d="M700 49V330" />
+              <path d="M700 49H724" /><path d="M700 139H724" /><path d="M700 330H724" />
+              <path d="M936 330H954" />
+              <path d="M954 245V412" />
+              <path d="M954 245H966" /><path d="M954 330H966" /><path d="M954 412H966" />
+              <path d="M1106 330H1124" /><path d="M1106 412H1124" />
+              <path class="je-dash" d="M900 174V279" />
+              </g>
+              <polygon class="ja" points="185,244 196,250 185,256" />
+              <polygon class="ja" points="465,244 476,250 465,256" />
+              <polygon class="ja" points="719,43 730,49 719,55" />
+              <polygon class="ja" points="719,133 730,139 719,145" />
+              <polygon class="ja" points="719,324 730,330 719,336" />
+              <polygon class="ja" points="961,239 972,245 961,251" />
+              <polygon class="ja" points="961,324 972,330 961,336" />
+              <polygon class="ja" points="961,406 972,412 961,418" />
+              <polygon class="ja" points="1119,324 1130,330 1119,336" />
+              <polygon class="ja" points="1119,406 1130,412 1119,418" />
+              <polygon class="ja" points="894,274 900,285 906,274" />
+              <text class="jt-note" x="890" y="234" text-anchor="end">el Issue abre la rama</text>
+              <!-- Entrada -->
+              <rect class="jn jn-entry" x="16" y="206" width="140" height="88" />
+              <text class="jt-title jt-inv" x="86" y="244" text-anchor="middle">ENTRAS A</text>
+              <text class="jt-title jt-inv" x="86" y="268" text-anchor="middle">UN REPO</text>
+              <!-- 01 · Contexto -->
+              <rect class="jn jn-gate" x="196" y="70" width="240" height="360" />
+              <text class="jt-kicker" x="212" y="100">01 · LEE EL CONTEXTO</text>
+              <line class="jl" x1="196" y1="118" x2="436" y2="118" />
+              <text class="jt-title" x="212" y="151">README</text>
+              <text class="jt-desc" x="212" y="174">Qué es y cómo se usa</text>
+              <line class="jl" x1="196" y1="194" x2="436" y2="194" />
+              <text class="jt-title" x="212" y="227">CONTRIBUTING</text>
+              <text class="jt-desc" x="212" y="250">Las reglas para aportar</text>
+              <line class="jl" x1="196" y1="270" x2="436" y2="270" />
+              <text class="jt-title" x="212" y="303">DISCUSSIONS</text>
+              <text class="jt-desc" x="212" y="326">Qué se habla y se decide</text>
+              <line class="jl" x1="196" y1="346" x2="436" y2="346" />
+              <text class="jt-title" x="212" y="379">ISSUES + PRs</text>
+              <text class="jt-desc" x="212" y="402">Qué está ya en marcha</text>
+              <!-- 02 · ¿Qué quieres hacer? -->
+              <rect class="jn jn-ask" x="476" y="200" width="196" height="100" />
+              <text class="jt-kicker" x="492" y="228">02 · DECIDE</text>
+              <text class="jt-title" x="492" y="256">¿QUÉ QUIERES</text>
+              <text class="jt-title" x="492" y="280">HACER?</text>
+              <!-- Sin código: Discussions e Issue -->
+              <rect class="jn " x="730" y="14" width="536" height="70" />
+              <text class="jt-kicker" x="746" y="40">DUDA O IDEA</text>
+              <text class="jt-title" x="746" y="66">DISCUSSIONS</text>
+              <text class="jt-desc" x="930" y="55">Conversa antes de escribir código.</text>
+              <rect class="jn " x="730" y="104" width="536" height="70" />
+              <text class="jt-kicker" x="746" y="130">ALGO FALLA</text>
+              <text class="jt-title" x="746" y="156">ISSUE</text>
+              <text class="jt-desc" x="930" y="145">Describe el problema, con pasos y contexto.</text>
+              <!-- 03 · ¿De quién es el repo? -->
+              <rect class="jn jn-ask" x="730" y="285" width="206" height="90" />
+              <text class="jt-kicker" x="746" y="311">03 · CAMBIAR CÓDIGO</text>
+              <text class="jt-title" x="746" y="338">¿DE QUIÉN ES</text>
+              <text class="jt-title" x="746" y="361">EL REPO?</text>
+              <rect class="jn jn-warn" x="972" y="214" width="294" height="62" />
+              <text class="jt-kicker jt-warn" x="988" y="238">TUYO, EN SOLITARIO</text>
+              <text class="jt-title" x="988" y="262">push directo a main</text>
+              <rect class="jn " x="972" y="299" width="134" height="62" />
+              <text class="jt-kicker" x="988" y="323">DE TU EQUIPO</text>
+              <text class="jt-title" x="988" y="347">RAMA</text>
+              <rect class="jn " x="972" y="381" width="134" height="62" />
+              <text class="jt-kicker" x="982" y="405">DE OTROS</text>
+              <text class="jt-title" x="982" y="429">FORK + RAMA</text>
+              <!-- Convergencia: Pull Request -->
+              <rect class="jn jn-ok" x="1130" y="299" width="136" height="144" />
+              <text class="jt-kicker jt-ok" x="1198" y="330" text-anchor="middle">REVISIÓN + CI</text>
+              <text class="jt-title" x="1198" y="366" text-anchor="middle">PULL</text>
+              <text class="jt-title" x="1198" y="390" text-anchor="middle">REQUEST</text>
+              <text class="jt-desc jt-ok" x="1198" y="424" text-anchor="middle">merge a main ✓</text>
+            </svg>
+            </div>
+            <figcaption class="journey-caption">
+              <span>Cada proyecto tiene sus reglas: quien lee y pregunta primero no trabaja dos veces.</span>
+              <div class="connect-links" aria-label="Dónde leer el contexto de Univers42">
+                <a class="connect-link is-linkedin" href="https://github.com/Univers42/community/discussions" target="_blank" rel="noopener noreferrer">Discussions <span aria-hidden="true">↗</span></a>
+                <a class="connect-link" href="https://github.com/Univers42/community/wiki" target="_blank" rel="noopener noreferrer">Wiki <span aria-hidden="true">↗</span></a>
+                <a class="connect-link" href="https://github.com/Univers42/community/issues" target="_blank" rel="noopener noreferrer">Issues <span aria-hidden="true">↗</span></a>
+                </div>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Slide 10: Issues — Anatomía (#42) -->
+        <section
+          id="s10"
+          class="slide"
+          data-act="Acto III · Flujo editorial"
+          data-title="09 · Issues: definir el problema (#42)"
           data-notes="Antes de abrir el editor, el equipo acuerda qué va a construir. Señala las tres piezas en el Issue #42: identificador único que conecta todo el flujo, problema concreto y criterios verificables."
         >
           <div class="slide-header">
@@ -489,13 +600,13 @@
           </div>
         </section>
 
-        <!-- Slide 10: Ramas (Branches) — Simulador SVG paso a paso -->
+        <!-- Slide 11: Ramas (Branches) — Simulador SVG paso a paso -->
         <section
-          id="s10"
+          id="s11"
           class="slide"
           data-act="Acto III · Flujo editorial"
           data-format="demo"
-          data-title="09 · Ramas: experimentar aislado"
+          data-title="10 · Ramas: experimentar aislado"
           data-notes="Recorre los cuatro pasos del simulador para demostrar la regla de oro: main es la estantería pública y nunca experimentamos sobre ella. Cada cambio nace en su propia rama aislada desde el Issue #42."
         >
           <div class="slide-head-row">
@@ -591,12 +702,12 @@
           </div>
         </section>
 
-        <!-- Slide 11: Pull Request — Propuesta y Diff -->
+        <!-- Slide 12: Pull Request — Propuesta y Diff -->
         <section
-          id="s11"
+          id="s12"
           class="slide"
           data-act="Acto III · Flujo editorial"
-          data-title="10 · Pull Request: revisión por pares"
+          data-title="11 · Pull Request: revisión por pares"
           data-notes="Cuando el experimento funciona en la rama, el Pull Request abre la revisión por pares: enlaza Closes #42, muestra el diff línea a línea, permite comentarios y se actualiza con cada nuevo commit."
         >
           <div class="slide-header">
@@ -649,12 +760,12 @@
           </div>
         </section>
 
-        <!-- Slide 12: Integración en producción -->
+        <!-- Slide 13: Integración en producción -->
         <section
-          id="s12"
+          id="s13"
           class="slide"
           data-act="Acto III · Flujo editorial"
-          data-title="11 · Integración en producción"
+          data-title="12 · Integración en producción"
           data-notes="Aquí ocurre la entrega real: solo tras la revisión aprobada y los checks en verde, la rama se fusiona en main, el Issue #42 se cierra automáticamente y la rama temporal se limpia."
         >
           <div class="slide-header">
@@ -685,12 +796,12 @@
           </div>
         </section>
 
-        <!-- Slide 13: Automatización — Seguro por diseño -->
+        <!-- Slide 14: Automatización — Seguro por diseño -->
         <section
-          id="s13"
+          id="s14"
           class="slide"
           data-act="Acto IV · Seguro por diseño"
-          data-title="12 · Automatización: seguro por diseño"
+          data-title="13 · Automatización: seguro por diseño"
           data-notes="Pregunta al grupo: ¿qué pasa si alguien intenta saltarse la revisión o propone una cuenta de GitHub inexistente? El ruleset bloquea los atajos y CI verifica durante el PR que exista la cuenta indicada por el nombre del archivo."
         >
           <div class="slide-header">
@@ -724,12 +835,12 @@
           </div>
         </section>
 
-        <!-- Slide 14: Demostración — Ruleset y CI -->
+        <!-- Slide 15: Demostración — Ruleset y CI -->
         <section
-          id="s14"
+          id="s15"
           class="slide"
           data-act="Acto IV · Seguro por diseño"
-          data-title="13 · Demostración: Ruleset y CI"
+          data-title="14 · Demostración: Ruleset y CI"
           data-notes="El instructor explica en directo cómo el ruleset frena cualquier push directo a main y cómo la acción Validate profile comprueba durante el PR que el usuario indicado en el nombre del archivo exista en GitHub antes del merge y el despliegue CD."
         >
           <div class="slide-header">
@@ -770,13 +881,13 @@
           </div>
         </section>
 
-        <!-- Slide 15: Despliegue CD en directo — Muro de colaboradores -->
+        <!-- Slide 16: Despliegue CD en directo — Muro de colaboradores -->
         <section
-          id="s15"
+          id="s16"
           class="slide"
           data-act="Acto IV · Seguro por diseño"
           data-slide-role="wall"
-          data-title="14 · Despliegue CD: muro en directo"
+          data-title="15 · Despliegue CD: muro en directo"
           data-notes="Resultado tangible del despliegue continuo: al integrarse cada PR válido en main, GitHub Actions recopila profiles/*.json y publica esta página. Usa el buscador para encontrar asistentes o pulsa Actualizar (R)."
         >
           <div class="wall-header">
@@ -809,12 +920,12 @@
           <div id="wall" class="wall-grid" aria-label="Colaboradores en directo"></div>
         </section>
 
-        <!-- Slide 16: Organización — GitHub Projects -->
+        <!-- Slide 17: Organización — GitHub Projects -->
         <section
-          id="s16"
+          id="s17"
           class="slide"
           data-act="Acto V · Escala y cierre"
-          data-title="15 · Organización: GitHub Projects"
+          data-title="16 · Organización: GitHub Projects"
           data-notes="Cuando el equipo maneja decenas de Issues y PRs en paralelo, GitHub Projects reúne todo en tablero, tabla u hoja de ruta y actualiza el estado automáticamente a Done tras el merge."
         >
           <div class="slide-header">
@@ -860,12 +971,12 @@
           </div>
         </section>
 
-        <!-- Slide 17: Resumen y Q&A -->
+        <!-- Slide 18: Resumen y Q&A -->
         <section
-          id="s17"
+          id="s18"
           class="slide"
           data-act="Acto V · Escala y cierre"
-          data-title="16 · Resumen y preguntas"
+          data-title="17 · Resumen y preguntas"
           data-notes="Deja esta diapositiva proyectada durante el turno de preguntas. Resume los cuatro pilares y anima a quienes faltan a enviar su PR hacia el muro de colaboradores."
         >
           <div class="slide-head-row">
@@ -873,7 +984,7 @@
               <h2 class="slide-title">Tu flujo completo en GitHub.</h2>
             </div>
 
-            <button type="button" class="secondary-cta" data-slide-link="14">
+            <button type="button" class="secondary-cta" data-slide-link="15">
               Volver al muro en directo
             </button>
           </div>
@@ -913,13 +1024,13 @@
           </div>
         </section>
 
-        <!-- Slide 18: Todo en perspectiva — Tablero en verde -->
+        <!-- Slide 19: Todo en perspectiva — Tablero en verde -->
         <section
-          id="s18"
+          id="s19"
           class="slide slide-embed"
           data-act="Acto V · Escala y cierre"
           data-format="demo"
-          data-title="17 · Todo en perspectiva: tablero en verde"
+          data-title="18 · Todo en perspectiva: tablero en verde"
           data-notes="11:52–12:00 · Vuelve al tablero. Recorre cada zona con la sala y pinta de verde cada nota que la entrevista y la charla han comentado. Baja a «Tu pregunta concreta» y pinta de verde cada pregunta respondida; compara con el mapa de calor: ¿cubrimos el cuadrante más rojo? Lo que no esté en verde abre el turno de preguntas."
         >
           <div class="embed-head">
@@ -948,12 +1059,12 @@
           </div>
         </section>
 
-        <!-- Slide 19: Conecta con nosotros -->
+        <!-- Slide 20: Conecta con nosotros -->
         <section
-          id="s19"
+          id="s20"
           class="slide"
           data-act="Acto V · Escala y cierre"
-          data-title="18 · Conecta con nosotros"
+          data-title="19 · Conecta con nosotros"
           data-notes="Deja esta diapositiva unos minutos. Invita a la sala a escanear el QR de LinkedIn y a seguir a Univers42 en GitHub. Pide algo concreto: que publiquen en LinkedIn qué han aprendido hoy y nos etiqueten a los cuatro; nosotros compartiremos sus publicaciones. Este viaje también es suyo."
         >
           <div class="slide-header">
@@ -1029,12 +1140,12 @@
           </div>
         </section>
 
-        <!-- Slide 20: Despedida -->
+        <!-- Slide 21: Despedida -->
         <section
-          id="s20"
+          id="s21"
           class="slide"
           data-act="Acto V · Escala y cierre"
-          data-title="19 · Gracias"
+          data-title="20 · Gracias"
           data-notes="12:00 · Despedida. Agradece a la sala y al invitado. Cierra con los tres siguientes pasos: enviar el PR al muro (sigue abierto después de la sesión), unirse a la comunidad y seguir a Univers42 en GitHub."
         >
           <div class="bye-poster">
@@ -1071,7 +1182,7 @@
               </ol>
 
               <div class="hero-actions">
-                <button type="button" class="primary-cta" data-slide-link="14">
+                <button type="button" class="primary-cta" data-slide-link="15">
                   <span>Volver al muro en directo</span>
                 </button>
                 <button type="button" class="secondary-cta" data-slide-link="0">
@@ -1114,7 +1225,7 @@
 
         <div class="dock-inner">
           <div class="dock-status">
-            <span id="num" class="slide-counter tabular-nums">1 / 20</span>
+            <span id="num" class="slide-counter tabular-nums">1 / 21</span>
             <span aria-hidden="true">·</span>
             <span id="act-caption" class="slide-act-caption">Acto I · Apertura</span>
           </div>

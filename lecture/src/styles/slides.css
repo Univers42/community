@@ -433,6 +433,135 @@
 }
 
 /* --------------------------------------------------------------------------
+   Slide 09: Mapa de decisiones (lee el contexto antes de actuar)
+   -------------------------------------------------------------------------- */
+.journey-panel {
+  margin: 0;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.journey-scroll {
+  overflow-x: auto;
+}
+
+.journey-svg {
+  display: block;
+  width: 100%;
+  min-width: 880px;
+  height: auto;
+  max-height: min(480px, calc(100dvh - 372px));
+}
+
+.journey-svg .jn {
+  fill: var(--surface);
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.journey-svg .jn-entry {
+  fill: var(--surface-inverted);
+}
+
+.journey-svg .jn-gate {
+  fill: var(--signal-soft);
+  stroke: var(--signal);
+  stroke-width: 3;
+}
+
+.journey-svg .jn-ask {
+  fill: var(--surface-alt);
+}
+
+.journey-svg .jn-warn {
+  fill: var(--warn-bg);
+  stroke: var(--warn-border);
+}
+
+.journey-svg .jn-ok {
+  fill: var(--sandbox-bg);
+  stroke: var(--sandbox-ink);
+  stroke-width: 3;
+}
+
+.journey-svg .jl {
+  stroke: var(--signal);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.journey-svg .je path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+.journey-svg .je .je-dash {
+  stroke-dasharray: 7 7;
+  stroke-linecap: butt;
+}
+
+.journey-svg .ja {
+  fill: var(--ink);
+}
+
+.journey-svg text {
+  fill: var(--ink);
+}
+
+.journey-svg .jt-kicker {
+  fill: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.journey-svg .jt-title {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.journey-svg .jt-desc,
+.journey-svg .jt-note {
+  fill: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.journey-svg .jt-note {
+  font-size: 13.5px;
+  font-style: italic;
+}
+
+.journey-svg .jt-inv {
+  fill: var(--ink-on-inverted);
+}
+
+.journey-svg .jt-warn {
+  fill: var(--warn-ink);
+}
+
+.journey-svg .jt-ok {
+  fill: var(--sandbox-ink);
+}
+
+.journey-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-top: 10px;
+  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
    Slide 19: Conecta con nosotros (equipo + QR)
    -------------------------------------------------------------------------- */
 .connect-grid {
